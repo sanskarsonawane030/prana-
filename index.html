@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Prana — Train Smarter. Breathe Power.</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0c0c0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0c0c0a;--black2:#141412;--black3:#1c1c19;
+  --olive:#4a5240;--olive2:#5c6650;--olive-l:#7a8a6a;
+  --beige:#c8b99a;--beige2:#d8cdb8;--beige-l:#ede6d8;
+  --ivory:#f5f0e8;--white:#fdfcfa;
+  --txt:#fdfcfa;--txt2:#c8c4bc;--txt3:#888070;--txt4:#504e48;
+  --border:rgba(200,185,154,0.13);--border2:rgba(200,185,154,0.06);
+  --red:#c07060;--green:#7aaa6a;--blue:#6090d0;
+  --r:10px;--r2:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--black);color:var(--txt);font-family:'Outfit',sans-serif}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.45}
+
+/* ── QUICK ONBOARDING OVERLAY ─────────────── */
+#onboardOverlay{position:fixed;inset:0;background:rgba(12,12,10,.96);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.ob-card{width:100%;max-width:440px;background:var(--black2);border:1px solid var(--border);border-radius:20px;padding:32px 28px}
+.ob-card-logo{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.ob-card-logo svg{width:28px;height:28px}
+.ob-card-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ivory)}
+.ob-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--ivory);margin-bottom:6px}
+.ob-sub{font-size:13px;color:var(--txt3);margin-bottom:24px;font-weight:300}
+.ob-progress-bar{display:flex;gap:4px;margin-bottom:20px}
+.ob-prog-dot{flex:1;height:3px;background:var(--border);border-radius:2px;transition:all .2s}
+.ob-prog-dot.done{background:var(--beige)}
+.ob-prog-dot.active{background:var(--olive-l)}
+.ob-q-text{font-size:15px;color:var(--ivory);font-weight:400;margin-bottom:14px;line-height:1.5}
+.ob-ans-input{width:100%;background:var(--black3);border:1px solid var(--border);border-radius:var(--r);color:var(--ivory);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;padding:12px 16px;outline:none;transition:border-color .2s;margin-bottom:14px}
+.ob-ans-input:focus{border-color:rgba(200,185,154,.4)}
+.ob-ans-input::placeholder{color:var(--txt4)}
+.ob-btn-row{display:flex;gap:8px;justify-content:flex-end}
+.ob-next-btn{padding:10px 22px;background:var(--beige);border:none;border-radius:var(--r);color:var(--black);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:all .18s}
+.ob-next-btn:hover{background:var(--ivory);transform:translateY(-1px)}
+.ob-skip{font-size:11px;color:var(--txt4);text-align:center;margin-top:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ob-skip:hover{color:var(--txt3)}
+
+/* ── AUTH ─────────────────────────────────── */
+#authScreen{position:fixed;inset:0;display:flex;z-index:100;background:var(--black)}
+.auth-left{width:44%;background:var(--olive);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:52px 48px}
+.auth-left::before{content:'';position:absolute;top:-80px;right:-100px;width:560px;height:560px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cpath d='M100 12C72 38 44 66 44 98C44 134 68 158 100 165C132 158 156 134 156 98C156 66 128 38 100 12Z' fill='%23fdfcfa' opacity='0.07'/%3E%3Cpath d='M100 12C118 42 134 68 129 96C124 120 110 138 93 136' stroke='%23fdfcfa' stroke-width='2' fill='none' stroke-linecap='round' opacity='0.28'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:contain;pointer-events:none}
+.auth-left::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent,transparent 44px,rgba(253,252,250,0.022) 44px,rgba(253,252,250,0.022) 45px)}
+.auth-lc{position:relative;z-index:2}
+.auth-brand{font-family:'Cormorant Garamond',serif;font-size:58px;font-weight:300;color:var(--ivory);letter-spacing:-1px;line-height:1;margin-bottom:14px}
+.auth-brand em{font-style:italic}
+.auth-quote{font-size:12px;color:rgba(245,240,232,0.5);letter-spacing:0.15em;text-transform:uppercase;font-weight:300}
+.auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:52px 36px;background:var(--black)}
+.auth-fw{width:100%;max-width:370px}
+.auth-eye{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--olive-l);font-family:'DM Mono',monospace;margin-bottom:26px}
+.auth-h{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;color:var(--ivory);line-height:1.1;margin-bottom:6px}
+.auth-s{font-size:13px;color:var(--txt3);margin-bottom:30px;font-weight:300}
+.auth-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:26px}
+.auth-tab{flex:1;padding:10px 0;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--txt3);font-family:'Outfit',sans-serif;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+.auth-tab.active{color:var(--beige);border-bottom-color:var(--beige)}
+.auth-err{background:rgba(192,112,96,.1);border:1px solid rgba(192,112,96,.25);border-radius:var(--r);padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:14px;display:none}
+.field{margin-bottom:15px}
+.fl{display:block;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--txt4);font-family:'DM Mono',monospace;margin-bottom:7px}
+.fi{width:100%;background:var(--black2);border:1px solid var(--border);border-radius:var(--r);color:var(--ivory);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;padding:12px 16px;outline:none;transition:border-color .2s}
+.fi:focus{border-color:rgba(200,185,154,.4)}
+.fi::placeholder{color:var(--txt4)}
+.auth-sub-btn{width:100%;padding:13px;background:var(--beige);border:none;border-radius:var(--r);color:var(--black);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:4px}
+.auth-sub-btn:hover{background:var(--ivory);transform:translateY(-1px);box-shadow:0 8px 28px rgba(200,185,154,.22)}
+.auth-sub-btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.auth-skip{text-align:center;margin-top:18px;font-size:12px;color:var(--txt4);font-weight:300}
+.auth-skip a{color:var(--beige2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.auth-left{display:none}}
+
+/* ── APP ──────────────────────────────────── */
+#appScreen{display:none;height:100dvh;flex-direction:column}
+#appScreen.visible{display:flex}
+
+/* HEADER */
+header{display:flex;align-items:center;justify-content:space-between;padding:0 22px;height:56px;border-bottom:1px solid var(--border);background:rgba(12,12,10,.97);backdrop-filter:blur(24px);flex-shrink:0;z-index:20;position:relative}
+.logo-g{display:flex;align-items:center;gap:11px}
+.hdr-mk{width:26px;height:30px;flex-shrink:0}
+.hdr-mk svg{width:26px;height:30px}
+.hdr-wm{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--ivory);letter-spacing:.4px;line-height:1}
+.hdr-div{width:1px;height:18px;background:var(--border);margin:0 3px}
+.hdr-tl{font-size:10px;color:var(--txt4);letter-spacing:.1em;font-weight:300;text-transform:uppercase}
+.hdr-r{display:flex;align-items:center;gap:8px}
+
+/* Lang toggle */
+.lang-tog{display:flex;background:var(--black2);border:1px solid var(--border);border-radius:50px;padding:2px;gap:1px}
+.lang-btn{padding:4px 10px;border-radius:50px;border:none;background:none;color:var(--txt3);font-family:'DM Mono',monospace;font-size:11px;cursor:pointer;transition:all .15s}
+.lang-btn.active{background:var(--olive);color:var(--beige)}
+
+/* Voice toggle */
+.mtog{display:flex;background:var(--black2);border:1px solid var(--border);border-radius:50px;padding:3px;gap:2px}
+.mtog-b{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:50px;border:none;background:none;color:var(--txt3);font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .18s;white-space:nowrap}
+.mtog-b.active{background:var(--beige);color:var(--black)}
+.mtog-b svg{width:11px;height:11px}
+
+/* Install PWA button */
+#pwaBtn{display:none;padding:5px 12px;background:var(--accentd);border:1px solid rgba(200,185,154,.28);border-radius:50px;color:var(--beige2);font-size:11px;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .15s}
+#pwaBtn:hover{background:var(--beige);color:var(--black)}
+
+.ubtn{width:30px;height:30px;border-radius:50%;background:var(--olive);border:1px solid rgba(200,185,154,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:13px;font-weight:600;color:var(--beige);transition:all .15s}
+.ubtn:hover{border-color:var(--beige)}
+.umenu{position:absolute;top:52px;right:16px;background:var(--black2);border:1px solid var(--border);border-radius:var(--r);padding:6px;min-width:180px;z-index:50;display:none;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.umenu.open{display:block}
+.umenu-em{font-size:11px;color:var(--txt3);padding:6px 10px 10px;border-bottom:1px solid var(--border2);margin-bottom:4px;font-family:'DM Mono',monospace}
+.mi{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:13px;color:var(--txt2);cursor:pointer;transition:all .12s;border:none;background:none;width:100%;text-align:left;font-family:'Outfit',sans-serif}
+.mi:hover{background:rgba(200,185,154,.05);color:var(--ivory)}
+.mi.d{color:var(--red)}.mi.d:hover{background:rgba(192,112,96,.08)}
+
+/* TAB NAV */
+.tab-nav{display:flex;border-bottom:1px solid var(--border);background:var(--black2);flex-shrink:0;z-index:10;overflow-x:auto}
+.tab-nav::-webkit-scrollbar{height:0}
+.tab-btn{display:flex;align-items:center;gap:5px;padding:11px 16px;border:none;background:none;color:var(--txt3);font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .18s;white-space:nowrap;flex-shrink:0}
+.tab-btn:hover{color:var(--txt2)}
+.tab-btn.active{color:var(--beige);border-bottom-color:var(--beige)}
+.tab-btn svg{width:13px;height:13px;opacity:.7}
+
+/* LAYOUT */
+.main{display:flex;flex:1;overflow:hidden;position:relative}
+
+/* SIDEBAR */
+.sidebar{width:240px;flex-shrink:0;border-right:1px solid var(--border);background:var(--black2);display:flex;flex-direction:column;overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:0}
+.sbs{padding:13px 13px 11px;border-bottom:1px solid var(--border2)}
+.sbl{font-size:9px;font-weight:400;color:var(--txt4);letter-spacing:.18em;text-transform:uppercase;font-family:'DM Mono',monospace;margin-bottom:10px}
+.pfr{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px}
+.pi,.ps{background:var(--black3);border:1px solid var(--border2);border-radius:8px;color:var(--txt2);font-family:'Outfit',sans-serif;font-size:12px;font-weight:300;padding:7px 9px;outline:none;width:100%;transition:border-color .2s;-webkit-appearance:none}
+.pi:focus,.ps:focus{border-color:rgba(200,185,154,.3)}
+.pi::placeholder{color:var(--txt4)}
+.ps{cursor:pointer;margin-bottom:5px}
+.ps option{background:#141412}
+.pfbtn{width:100%;padding:8px;background:transparent;border:1px solid rgba(200,185,154,.28);border-radius:8px;color:var(--beige2);font-family:'Outfit',sans-serif;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:all .18s;margin-top:3px}
+.pfbtn:hover{background:var(--beige);color:var(--black);border-color:var(--beige)}
+.met-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.met-tile{background:var(--black3);border:1px solid var(--border2);border-radius:8px;padding:8px;text-align:center}
+.met-v{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--beige)}
+.met-v.w{color:#d4a96a}.met-v.b{color:var(--red)}
+.met-l{font-size:8px;color:var(--txt4);margin-top:2px;font-family:'DM Mono',monospace;letter-spacing:.05em}
+.qb{display:flex;align-items:center;gap:8px;padding:8px 13px;width:100%;background:none;border:none;border-left:2px solid transparent;color:var(--txt3);font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:300;cursor:pointer;text-align:left;transition:all .14s}
+.qb:hover{background:rgba(200,185,154,.04);border-left-color:var(--beige);color:var(--txt2)}
+.qi{font-size:13px;width:16px;flex-shrink:0;opacity:.75}
+.sdiv{height:1px;background:var(--border2);margin:4px 13px}
+
+/* PANEL */
+.panel{flex:1;display:none;flex-direction:column;overflow:hidden}
+.panel.active{display:flex}
+
+/* CHAT */
+.chat-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.bg-logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:380px;height:440px;pointer-events:none;z-index:0}
+.bg-logo::before{content:'';position:absolute;inset:-60px;border-radius:50%;background:radial-gradient(ellipse,rgba(74,82,64,.1) 0%,rgba(200,185,154,.04) 50%,transparent 72%)}
+.bg-logo svg{width:100%;height:100%}
+.bg-wm{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;font-style:italic;color:rgba(245,240,232,.04);letter-spacing:10px;white-space:nowrap}
+.spkbnr{display:none;align-items:center;justify-content:space-between;padding:7px 20px;background:rgba(74,82,64,.22);border-bottom:1px solid rgba(200,185,154,.1);position:relative;z-index:2}
+.spkbnr.on{display:flex}
+.swave{display:flex;align-items:center;gap:3px}
+.sbar{width:2px;background:var(--beige);border-radius:2px;animation:swv .75s ease-in-out infinite alternate}
+.sbar:nth-child(1){height:4px}.sbar:nth-child(2){height:11px;animation-delay:.1s}.sbar:nth-child(3){height:17px;animation-delay:.2s}.sbar:nth-child(4){height:11px;animation-delay:.15s}.sbar:nth-child(5){height:5px;animation-delay:.05s}
+@keyframes swv{from{transform:scaleY(.35);opacity:.5}to{transform:scaleY(1);opacity:1}}
+.spk-info{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--beige2);font-family:'DM Mono',monospace}
+.stop-btn{background:none;border:1px solid rgba(200,185,154,.25);border-radius:50px;color:var(--beige2);font-size:11px;padding:3px 12px;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s}
+.stop-btn:hover{background:rgba(200,185,154,.1)}
+.msgs{flex:1;overflow-y:auto;padding:24px 24px 12px;display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth;position:relative;z-index:1}
+.msgs::-webkit-scrollbar{width:3px}
+.msgs::-webkit-scrollbar-thumb{background:var(--black3);border-radius:2px}
+.msg{display:flex;gap:10px;animation:mi .28s cubic-bezier(.34,1.2,.64,1)}
+@keyframes mi{from{opacity:0;transform:translateY(11px) scale(.98)}to{opacity:1;transform:none}}
+.msg.user{flex-direction:row-reverse;align-self:flex-end;max-width:65%}
+.msg.ai{max-width:86%}
+.av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px}
+.msg.ai .av{background:var(--olive);border:1px solid rgba(200,185,154,.18);font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;color:var(--beige)}
+.msg.user .av{background:var(--black3);border:1px solid var(--border2);color:var(--txt3);font-family:'Cormorant Garamond',serif;font-size:12px}
+.msg-inner{display:flex;flex-direction:column;gap:3px}
+.msg-role{font-size:9px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;font-family:'DM Mono',monospace}
+.msg.ai .msg-role{color:var(--olive-l)}.msg.user .msg-role{color:var(--txt4);text-align:right}
+.msg.ai .bubble{background:var(--black2);border:1px solid var(--border);border-radius:2px 16px 16px 16px;padding:13px 17px;font-size:14px;line-height:1.75;color:var(--txt2);font-weight:300}
+.msg.user .bubble{background:var(--olive);border:1px solid rgba(200,185,154,.12);border-radius:16px 2px 16px 16px;padding:13px 17px;font-size:14px;line-height:1.75;color:var(--ivory);font-weight:300;text-align:right}
+.spk-row{margin-top:6px}
+.spkbtn{display:inline-flex;align-items:center;gap:5px;background:none;border:1px solid var(--border2);border-radius:50px;color:var(--txt4);font-size:11px;font-family:'Outfit',sans-serif;padding:3px 10px;cursor:pointer;transition:all .15s}
+.spkbtn:hover{border-color:var(--beige);color:var(--beige2)}.spkbtn.on{border-color:var(--beige);color:var(--beige2)}
+.spkbtn svg{width:10px;height:10px}
+.trow{display:flex;gap:10px;align-items:flex-start;animation:mi .2s ease}
+.tbbl{background:var(--black2);border:1px solid var(--border);border-radius:2px 16px 16px 16px;padding:11px 15px;display:flex;align-items:center;gap:8px}
+.ttxt{font-size:11px;color:var(--txt4);font-family:'DM Mono',monospace}
+.tdots{display:flex;gap:4px}
+.tdots span{width:4px;height:4px;border-radius:50%;background:var(--beige);animation:td 1.4s infinite}
+.tdots span:nth-child(2){animation-delay:.18s}.tdots span:nth-child(3){animation-delay:.36s}
+@keyframes td{0%,80%,100%{opacity:.15;transform:scale(.65)}40%{opacity:1;transform:scale(1.3)}}
+.bubble b{color:var(--beige);font-weight:500}.bubble em{color:var(--olive-l);font-style:italic}
+.bubble code{font-family:'DM Mono',monospace;font-size:12px;background:var(--black3);padding:2px 6px;border-radius:4px;color:var(--beige2)}
+
+/* INPUT */
+.inp-area{border-top:1px solid var(--border);background:var(--black);padding:11px 18px 14px;flex-shrink:0;position:relative;z-index:2}
+.inp-row{display:flex;align-items:center;gap:7px;background:var(--black2);border:1px solid var(--border);border-radius:var(--r2);padding:8px 8px 8px 16px;transition:border-color .2s}
+.inp-row:focus-within{border-color:rgba(200,185,154,.3);box-shadow:0 0 0 3px rgba(200,185,154,.04)}
+#ci{flex:1;background:none;border:none;outline:none;color:var(--ivory);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300}
+#ci::placeholder{color:var(--txt4)}
+.mic-btn,.send-btn{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;flex-shrink:0}
+.mic-btn{background:none;border:1px solid var(--border2);color:var(--txt4)}
+.mic-btn:hover{border-color:var(--beige2);color:var(--beige2)}
+.mic-btn.on{background:rgba(192,112,96,.12);border-color:var(--red);color:var(--red);animation:mpls 1s infinite}
+@keyframes mpls{0%,100%{box-shadow:none}50%{box-shadow:0 0 14px rgba(192,112,96,.35)}}
+.mic-btn svg,.send-btn svg{width:14px;height:14px}
+.send-btn{background:var(--beige);border:none;color:var(--black)}
+.send-btn:hover{background:var(--ivory);transform:scale(1.06);box-shadow:0 4px 18px rgba(200,185,154,.25)}
+.send-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;box-shadow:none}
+.chips-row{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.chip{font-size:11px;color:var(--txt4);border:1px solid var(--border2);border-radius:50px;padding:3px 10px;cursor:pointer;transition:all .15s;font-family:'Outfit',sans-serif;font-weight:300;background:var(--black2)}
+.chip:hover{border-color:rgba(200,185,154,.28);color:var(--beige2);background:rgba(200,185,154,.04)}
+
+/* ── COACH PANEL ─────────────────────────── */
+.coach-wrap,.posture-wrap,.progress-wrap,.timer-wrap,.food-wrap{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px}
+.coach-wrap::-webkit-scrollbar,.posture-wrap::-webkit-scrollbar,.progress-wrap::-webkit-scrollbar,.timer-wrap::-webkit-scrollbar,.food-wrap::-webkit-scrollbar{width:3px}
+.coach-wrap::-webkit-scrollbar-thumb,.posture-wrap::-webkit-scrollbar-thumb,.progress-wrap::-webkit-scrollbar-thumb,.timer-wrap::-webkit-scrollbar-thumb,.food-wrap::-webkit-scrollbar-thumb{background:var(--black3)}
+.csec{background:var(--black2);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.csec-hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border2);background:rgba(74,82,64,.1)}
+.csec-hdr h3{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:500;color:var(--ivory)}
+.badge{font-size:10px;font-family:'DM Mono',monospace;color:var(--olive-l);letter-spacing:.08em}
+.csec-body{padding:16px}
+
+/* Onboarding inside coach */
+.ob-q-coach{font-size:15px;color:var(--ivory);font-weight:400;margin-bottom:12px;line-height:1.5}
+.ob-inp-coach{width:100%;background:var(--black3);border:1px solid var(--border);border-radius:var(--r);color:var(--ivory);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300;padding:11px 15px;outline:none;transition:border-color .2s;margin-bottom:11px}
+.ob-inp-coach:focus{border-color:rgba(200,185,154,.35)}
+.ob-inp-coach::placeholder{color:var(--txt4)}
+.ob-nav-row{display:flex;gap:8px;justify-content:flex-end}
+.ob-btn{padding:8px 18px;border-radius:8px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;border:1px solid var(--border)}
+.ob-btn.p{background:var(--beige);color:var(--black);border-color:var(--beige)}.ob-btn.p:hover{background:var(--ivory)}
+.ob-btn.s{background:none;color:var(--txt3)}.ob-btn.s:hover{color:var(--txt2);background:rgba(200,185,154,.05)}
+.plan-box{background:var(--black3);border-radius:10px;padding:15px;font-size:13.5px;line-height:1.75;color:var(--txt2);font-weight:300;max-height:340px;overflow-y:auto}
+.plan-box::-webkit-scrollbar{width:3px}.plan-box::-webkit-scrollbar-thumb{background:var(--border)}
+.plan-box b{color:var(--beige);font-weight:500}
+
+/* Check-in */
+.ci-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.ci-field label{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt4);font-family:'DM Mono',monospace;margin-bottom:6px}
+.range-row{display:flex;align-items:center;gap:8px}
+.range-row input[type=range]{flex:1;accent-color:var(--beige)}
+.range-v{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--beige);min-width:20px;text-align:center}
+.tog-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.tog-lbl{font-size:13px;color:var(--txt2);font-weight:300}
+.tog{width:38px;height:20px;background:var(--black3);border:1px solid var(--border);border-radius:10px;cursor:pointer;position:relative;transition:all .2s}
+.tog.on{background:var(--olive);border-color:var(--olive2)}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;background:var(--txt3);border-radius:50%;transition:all .2s}
+.tog.on::after{left:20px;background:var(--beige)}
+.ci-submit{width:100%;padding:10px;background:var(--olive);border:1px solid var(--olive2);border-radius:8px;color:var(--beige);font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s}
+.ci-submit:hover{background:var(--olive2)}
+.fb-box{background:rgba(74,82,64,.15);border:1px solid rgba(200,185,154,.1);border-radius:10px;padding:13px;font-size:13.5px;line-height:1.7;color:var(--txt2);margin-top:11px;display:none}
+.fb-box.on{display:block}
+.streak-row{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap}
+.sday{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--txt4);font-family:'DM Mono',monospace}
+.sday.done{background:var(--olive);border-color:var(--olive2);color:var(--beige)}
+.sday.today{border-color:var(--beige);color:var(--beige)}
+
+/* ── POSTURE PANEL ────────────────────────── */
+.pm-tabs{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.pm-tab{flex:1;padding:9px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--txt3);font-family:'Outfit',sans-serif;transition:all .18s}
+.pm-tab.active{background:var(--olive);color:var(--beige)}
+.upload-zone{border:1.5px dashed var(--border);border-radius:14px;padding:36px 20px;text-align:center;cursor:pointer;transition:all .2s;background:var(--black2);position:relative;overflow:hidden}
+.upload-zone:hover{border-color:rgba(200,185,154,.3);background:rgba(200,185,154,.03)}
+.upload-zone.has-img{padding:0;border:none}
+.upload-ico{font-size:28px;margin-bottom:8px}
+.upload-t{font-size:14px;color:var(--txt2);margin-bottom:3px;font-weight:400}
+.upload-s{font-size:12px;color:var(--txt4);font-weight:300}
+.prev-img{width:100%;border-radius:14px;max-height:300px;object-fit:contain;background:var(--black3)}
+.hint-inp{width:100%;background:var(--black2);border:1px solid var(--border);border-radius:8px;color:var(--txt2);font-family:'Outfit',sans-serif;font-size:13px;font-weight:300;padding:9px 13px;outline:none;transition:border-color .2s;margin-top:10px}
+.hint-inp:focus{border-color:rgba(200,185,154,.3)}
+.hint-inp::placeholder{color:var(--txt4)}
+
+/* Angle alert overlay */
+.angle-alert{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(192,96,96,.85);color:#fff;font-size:13px;font-family:'DM Mono',monospace;padding:5px 16px;border-radius:50px;pointer-events:none;display:none;z-index:5;white-space:nowrap}
+.angle-alert.on{display:block}
+.angle-good{background:rgba(74,82,64,.85)!important}
+
+.anl-btn{width:100%;padding:11px;background:var(--beige);border:none;border-radius:10px;color:var(--black);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:all .18s;margin-top:11px}
+.anl-btn:hover{background:var(--ivory);transform:translateY(-1px);box-shadow:0 6px 20px rgba(200,185,154,.2)}
+.anl-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.cam-wrap{position:relative;border-radius:14px;overflow:hidden;background:var(--black3);aspect-ratio:4/3}
+#camFeed{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#poseCanvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1)}
+.cam-ctrls{display:flex;gap:7px;margin-top:9px}
+.cam-btn{flex:1;padding:9px;border-radius:8px;font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .18s;border:1px solid var(--border)}
+.cam-btn.start{background:var(--olive);color:var(--beige);border-color:var(--olive2)}.cam-btn.start:hover{background:var(--olive2)}
+.cam-btn.snap{background:var(--beige);color:var(--black);border-color:var(--beige)}.cam-btn.snap:hover{background:var(--ivory)}
+.cam-btn.stop{background:none;color:var(--txt3)}.cam-btn.stop:hover{color:var(--txt2);background:rgba(200,185,154,.05)}
+.cam-status{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--txt3);font-family:'DM Mono',monospace;margin-top:7px}
+.cam-dot{width:6px;height:6px;border-radius:50%;background:var(--txt4)}
+.cam-dot.live{background:var(--green);animation:pip 1.5s infinite}
+@keyframes pip{0%,88%,100%{opacity:1}94%{opacity:.2}}
+.anl-result{background:var(--black2);border:1px solid var(--border);border-radius:14px;padding:18px;font-size:14px;line-height:1.75;color:var(--txt2);font-weight:300;display:none}
+.anl-result.on{display:block}
+
+/* ── FOOD SCANNER ─────────────────────────── */
+.food-mode-tabs{display:flex;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:16px}
+.food-tab{flex:1;padding:9px;text-align:center;font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;color:var(--txt3);font-family:'Outfit',sans-serif;transition:all .18s}
+.food-tab.active{background:var(--olive);color:var(--beige)}
+.barcode-inp{width:100%;background:var(--black3);border:1px solid var(--border);border-radius:8px;color:var(--ivory);font-family:'DM Mono',monospace;font-size:16px;padding:14px 16px;outline:none;transition:border-color .2s;text-align:center;letter-spacing:3px;margin-bottom:10px}
+.barcode-inp:focus{border-color:rgba(200,185,154,.4)}
+.barcode-inp::placeholder{color:var(--txt4);letter-spacing:0;font-family:'Outfit',sans-serif;font-size:13px}
+.food-result-card{background:var(--black3);border:1px solid var(--border);border-radius:12px;padding:15px;display:none}
+.food-result-card.on{display:block}
+.food-name{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--ivory);margin-bottom:2px}
+.food-brand{font-size:11px;color:var(--txt3);font-family:'DM Mono',monospace;margin-bottom:12px}
+.macro-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.macro-box{background:var(--black2);border:1px solid var(--border2);border-radius:8px;padding:8px;text-align:center}
+.macro-val{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--beige)}
+.macro-lbl{font-size:8px;color:var(--txt4);font-family:'DM Mono',monospace;margin-top:1px}
+.add-food-btn{width:100%;padding:9px;background:var(--olive);border:1px solid var(--olive2);border-radius:8px;color:var(--beige);font-family:'Outfit',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .18s}
+.add-food-btn:hover{background:var(--olive2)}
+
+/* ── WORKOUT TIMER ────────────────────────── */
+.timer-display{text-align:center;padding:24px 0}
+.timer-time{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--ivory);line-height:1;margin-bottom:4px}
+.timer-label{font-size:11px;color:var(--txt3);font-family:'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.timer-ctrls{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.t-btn{padding:10px 20px;border-radius:50px;font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;border:1px solid var(--border)}
+.t-btn.start{background:var(--beige);color:var(--black);border-color:var(--beige)}.t-btn.start:hover{background:var(--ivory)}
+.t-btn.pause{background:var(--olive);color:var(--beige);border-color:var(--olive2)}.t-btn.pause:hover{background:var(--olive2)}
+.t-btn.reset{background:none;color:var(--txt3)}.t-btn.reset:hover{color:var(--txt2);background:rgba(200,185,154,.05)}
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.preset{padding:5px 14px;border-radius:50px;border:1px solid var(--border2);background:var(--black3);color:var(--txt3);font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;transition:all .15s}
+.preset:hover{border-color:var(--beige);color:var(--beige2)}
+.workout-log-section{background:var(--black2);border:1px solid var(--border);border-radius:12px;padding:15px}
+.ex-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.ex-inp{flex:2;background:var(--black3);border:1px solid var(--border2);border-radius:7px;color:var(--txt2);font-family:'Outfit',sans-serif;font-size:12px;padding:7px 10px;outline:none;transition:border-color .2s}
+.ex-inp:focus{border-color:rgba(200,185,154,.3)}
+.ex-inp::placeholder{color:var(--txt4)}
+.ex-num{flex:1;background:var(--black3);border:1px solid var(--border2);border-radius:7px;color:var(--txt2);font-family:'DM Mono',monospace;font-size:12px;padding:7px 8px;outline:none;text-align:center}
+.ex-del{background:none;border:none;color:var(--txt4);font-size:16px;cursor:pointer;padding:4px 6px;border-radius:6px;transition:all .15s}
+.ex-del:hover{color:var(--red);background:rgba(192,96,96,.1)}
+.add-ex-btn{font-size:12px;color:var(--olive-l);cursor:pointer;background:none;border:1px dashed var(--border);border-radius:7px;padding:7px 12px;font-family:'Outfit',sans-serif;transition:all .15s;width:100%;text-align:center;margin-top:4px}
+.add-ex-btn:hover{border-color:var(--olive-l);background:rgba(74,82,64,.1)}
+.log-session-btn{width:100%;padding:10px;background:var(--olive);border:1px solid var(--olive2);border-radius:8px;color:var(--beige);font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;margin-top:10px}
+.log-session-btn:hover{background:var(--olive2)}
+
+/* ── PROGRESS CHARTS ──────────────────────── */
+.log-form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.log-inp{background:var(--black3);border:1px solid var(--border2);border-radius:8px;color:var(--txt2);font-family:'Outfit',sans-serif;font-size:13px;font-weight:300;padding:9px 11px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+.log-inp:focus{border-color:rgba(200,185,154,.3)}
+.log-inp::placeholder{color:var(--txt4)}
+.log-btn{padding:9px;background:var(--beige);border:none;border-radius:8px;color:var(--black);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .18s}
+.log-btn:hover{background:var(--ivory)}
+.chart-tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.ctab{padding:5px 12px;border-radius:50px;border:1px solid var(--border2);background:var(--black3);color:var(--txt3);font-size:11px;font-family:'DM Mono',monospace;cursor:pointer;transition:all .15s}
+.ctab.active{border-color:var(--beige);color:var(--beige2);background:rgba(200,185,154,.08)}
+.chart-container{position:relative;width:100%;height:220px;background:var(--black3);border-radius:10px;padding:12px}
+
+@media(max-width:768px){
+  .sidebar{display:none!important}
+  .hdr-div,.hdr-tl,#pwaBtn{display:none!important}
+  header{padding:0 14px;height:52px}
+  .hdr-wm{font-size:18px}
+  .lang-btn{padding:4px 8px;font-size:10px}
+  .mtog-b{padding:4px 9px;font-size:11px}
+  .ubtn{width:28px;height:28px;font-size:11px}
+  .tab-nav{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tab-nav::-webkit-scrollbar{height:0}
+  .tab-btn{padding:10px 12px;font-size:11px;gap:3px}
+  .tab-btn svg{display:none}
+  .main{height:calc(100dvh - 52px - 41px)}
+  .msgs{padding:14px 12px 8px;gap:14px}
+  .coach-wrap,.posture-wrap,.progress-wrap,.timer-wrap,.food-wrap{padding:12px;gap:12px}
+  .msg.user{max-width:86%}
+  .msg.ai{max-width:96%}
+  .msg.ai .bubble,.msg.user .bubble{padding:11px 13px;font-size:13.5px}
+  .inp-area{padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+  #ci{font-size:16px}
+  .chips-row{gap:5px;margin-top:7px}
+  .chip{font-size:10px;padding:3px 9px}
+  .bg-logo{width:200px;height:240px}
+  .bg-wm{font-size:36px}
+  .auth-left{display:none!important}
+  .auth-right{padding:32px 20px}
+  .auth-h{font-size:30px}
+  .auth-fw{max-width:100%}
+  .ci-grid{grid-template-columns:1fr}
+  .plan-box{max-height:260px;font-size:13px}
+  .macro-row{grid-template-columns:repeat(2,1fr)}
+  .timer-time{font-size:54px}
+  .preset-row{gap:5px}
+  .preset{padding:5px 10px;font-size:10px}
+  .log-form{grid-template-columns:1fr 1fr}
+  .chart-container{height:180px}
+  .cam-ctrls{gap:5px}
+  .cam-btn{font-size:11px;padding:8px}
+  .ob-card{padding:22px 18px;border-radius:16px}
+  .ob-title{font-size:22px}
+  .umenu{right:8px;min-width:156px}
+  .csec{border-radius:11px}
+  .csec-hdr h3{font-size:15px}
+}
+@media(max-width:380px){
+  .tab-btn{padding:10px 9px;font-size:10px}
+  .hdr-wm{font-size:16px}
+  .timer-time{font-size:46px}
+}
+@supports(padding:env(safe-area-inset-top)){
+  header{padding-top:max(0px,env(safe-area-inset-top,0px))}
+  .inp-area{padding-bottom:max(12px,calc(env(safe-area-inset-bottom,0px) + 8px))}
+}
+@media(max-width:768px) and (orientation:landscape){
+  header{height:44px}
+  .bg-logo{display:none}
+  .timer-time{font-size:42px}
+}
+
+
+
+/* ══════════════════════════════════════════
+   LUXURY SPLASH SCREEN
+══════════════════════════════════════════ */
+#splashScreen{
+  position:fixed;inset:0;z-index:9999;
+  background:#020202;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#splashScreen.sp-exit{
+  animation:spExit .9s cubic-bezier(.4,0,.2,1) forwards;
+  pointer-events:none;
+}
+@keyframes spExit{
+  0%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.06)}
+}
+.sp-volumetric{
+  position:absolute;top:50%;left:50%;
+  width:160%;height:160%;
+  background:radial-gradient(circle,rgba(74,82,64,.14) 0%,rgba(200,185,154,.05) 30%,transparent 70%);
+  transform:translate(-50%,-50%);
+  filter:blur(60px);
+  animation:spPulse 10s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes spPulse{
+  from{opacity:.3;transform:translate(-50%,-50%) scale(.8)}
+  to{opacity:.8;transform:translate(-50%,-50%) scale(1.2)}
+}
+.sp-logo-wrap{
+  z-index:20;margin-bottom:22px;
+  opacity:0;transform:scale(.92);filter:blur(6px);
+  animation:spLogoIn 2.8s cubic-bezier(.2,1,.3,1) .4s forwards;
+}
+@keyframes spLogoIn{to{opacity:1;transform:scale(1);filter:blur(0)}}
+.sp-logo-wrap svg{
+  width:clamp(54px,10vw,72px);display:block;
+  filter:drop-shadow(0 18px 28px rgba(0,0,0,.85));
+}
+.sp-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(44px,10vw,66px);
+  font-weight:300;text-transform:uppercase;
+  background:linear-gradient(135deg,#f5f0e8 0%,#c8b99a 50%,#f5f0e8 100%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:clamp(12px,3vw,24px);
+  margin-right:calc(-1 * clamp(12px,3vw,24px));
+  opacity:0;z-index:20;
+  animation:spBrandIn 3s cubic-bezier(.1,.9,.2,1) .9s forwards,
+            spShimmer 8s linear 1s infinite;
+}
+@keyframes spBrandIn{
+  0%{opacity:0;transform:translateY(14px);filter:blur(12px)}
+  100%{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes spShimmer{to{background-position:200% center}}
+.sp-tagline-row{
+  display:flex;align-items:center;
+  gap:clamp(10px,3vw,20px);
+  margin-top:clamp(28px,5vw,46px);
+  opacity:0;z-index:20;
+  animation:spFadeIn 2.5s ease-out 2.1s forwards;
+}
+.sp-tline{
+  width:clamp(26px,5vw,42px);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(200,185,154,.42),transparent);
+}
+.sp-ttext{
+  font-family:'DM Mono',monospace;
+  font-size:clamp(8px,1.8vw,10px);
+  color:rgba(200,185,154,.6);
+  text-transform:uppercase;
+  letter-spacing:clamp(3px,1vw,6px);
+  white-space:nowrap;
+}
+.sp-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  height:1px;background:rgba(200,185,154,.07);overflow:hidden;
+}
+.sp-bar-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,transparent,rgba(200,185,154,.55),transparent);
+  animation:spBar 3.3s cubic-bezier(.16,1,.3,1) .1s forwards;
+}
+@keyframes spBar{from{width:0%}to{width:100%}}
+@keyframes spFadeIn{to{opacity:1}}
+
+
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Share button */
+.share-row{margin-top:8px}
+.share-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--accentd);
+  border:1px solid rgba(200,185,154,.25);
+  border-radius:50px;
+  color:var(--beige2);
+  font-size:11px;
+  font-family:'Outfit',sans-serif;
+  padding:5px 14px;
+  cursor:pointer;
+  transition:all .18s;
+}
+.share-btn:hover{background:var(--beige);color:var(--black);border-color:var(--beige)}
+.share-btn.copied{background:rgba(122,170,106,.15);border-color:var(--green);color:var(--green)}
+
+/* Referral nudge */
+.referral-nudge{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(74,82,64,.15);
+  border:1px solid rgba(200,185,154,.1);
+  border-radius:12px;
+  padding:12px 16px;
+  margin:4px 0 0;
+  animation:mi .3s ease;
+}
+.ref-icon{font-size:20px;flex-shrink:0}
+.ref-text{flex:1}
+.ref-title{font-size:13px;font-weight:500;color:var(--ivory);margin-bottom:2px}
+.ref-sub{font-size:11px;color:var(--txt3);font-weight:300}
+.ref-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ref-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 13px;border-radius:50px;
+  font-size:11px;font-family:'Outfit',sans-serif;
+  cursor:pointer;transition:all .15s;border:none;
+}
+.ref-btn.wa{background:#25d366;color:#fff}
+.ref-btn.wa:hover{background:#20c05a}
+.ref-btn.copy{background:var(--black3);border:1px solid var(--border);color:var(--txt2)}
+.ref-btn.copy:hover{border-color:var(--beige);color:var(--beige)}
+.ref-close{background:none;border:none;color:var(--txt4);cursor:pointer;font-size:16px;padding:0 4px;flex-shrink:0;align-self:flex-start}
+.ref-close:hover{color:var(--txt3)}
+
+/* Share modal overlay */
+.share-modal{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(12,12,10,.85);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  animation:spFadeIn .2s ease;
+}
+.share-card{
+  background:var(--black2);border:1px solid var(--border);
+  border-radius:18px;padding:24px;
+  width:100%;max-width:400px;
+}
+.share-card-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;color:var(--ivory);
+  margin-bottom:4px;
+}
+.share-card-sub{font-size:13px;color:var(--txt3);margin-bottom:20px;font-weight:300}
+.share-option{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:10px;
+  background:var(--black3);border:1px solid var(--border2);
+  margin-bottom:8px;cursor:pointer;transition:all .15s;
+}
+.share-option:hover{border-color:rgba(200,185,154,.28);background:rgba(200,185,154,.04)}
+.share-option-icon{font-size:22px;flex-shrink:0}
+.share-option-label{font-size:14px;color:var(--txt2);font-weight:400}
+.share-option-desc{font-size:11px;color:var(--txt4);margin-top:1px}
+.share-cancel{
+  width:100%;padding:10px;background:none;
+  border:1px solid var(--border2);border-radius:10px;
+  color:var(--txt3);font-family:'Outfit',sans-serif;
+  font-size:13px;cursor:pointer;margin-top:4px;transition:all .15s;
+}
+.share-cancel:hover{color:var(--txt2);border-color:var(--border)}
+
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splashScreen">
+  <div class="sp-volumetric"></div>
+  <div class="sp-logo-wrap">
+    <svg viewBox="0 0 26 32" fill="none">
+      <path d="M13 2C9 7 4 12 4 18C4 25 8 29 13 30C18 29 22 25 22 18C22 12 17 7 13 2Z" fill="#4a5240"/>
+      <path d="M13 2C16 7 19 12 18 18C17 22 15 26 12 26" stroke="#c8b99a" stroke-width="0.8" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M13 2C9 7 4 12 4 18C4 25 8 29 13 30C18 29 22 25 22 18C22 12 17 7 13 2Z" fill="none" stroke="#c8b99a" stroke-width="0.3" opacity="0.4"/>
+    </svg>
+  </div>
+  <h1 class="sp-brand">Prana</h1>
+  <div class="sp-tagline-row">
+    <div class="sp-tline"></div>
+    <span class="sp-ttext">Train smarter&nbsp;&middot;&nbsp;Breathe power</span>
+    <div class="sp-tline"></div>
+  </div>
+  <div class="sp-bar"><div class="sp-bar-fill"></div></div>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen">
+  <div class="auth-left">
+    <div class="auth-lc">
+      <div class="auth-brand">Pr<em>a</em>na</div>
+      <div class="auth-quote">Train smarter · Breathe power</div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-fw">
+      <div class="auth-eye">AI Fitness Intelligence v4</div>
+      <div class="auth-h">Welcome back.</div>
+      <div class="auth-s">Sign in to access your coach, plans, and history.</div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Sign in</button>
+        <button class="auth-tab" id="regTab" onclick="switchTab('register')">Create account</button>
+      </div>
+      <div class="auth-err" id="authErr"></div>
+      <div id="loginForm">
+        <div class="field"><label class="fl">Email</label><input class="fi" id="loginEmail" type="email" placeholder="you@email.com"></div>
+        <div class="field"><label class="fl">Password</label><input class="fi" id="loginPass" type="password" placeholder="••••••••"></div>
+        <button class="auth-sub-btn" id="loginBtn" onclick="doLogin()">Sign in</button>
+      </div>
+      <div id="regForm" style="display:none">
+        <div class="field"><label class="fl">Name</label><input class="fi" id="regName" type="text" placeholder="Your name"></div>
+        <div class="field"><label class="fl">Email</label><input class="fi" id="regEmail" type="email" placeholder="you@email.com"></div>
+        <div class="field"><label class="fl">Password</label><input class="fi" id="regPass" type="password" placeholder="Min 6 characters"></div>
+        <button class="auth-sub-btn" id="regBtn" onclick="doRegister()">Create account</button>
+      </div>
+      <div class="auth-skip">or <a onclick="skipAuth()">continue as guest</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- APP SCREEN -->
+<div id="appScreen">
+  <header>
+    <div class="logo-g">
+      <div class="hdr-mk">
+        <svg viewBox="0 0 26 32" fill="none"><path d="M13 2C9 7 4 12 4 18C4 25 8 29 13 30C18 29 22 25 22 18C22 12 17 7 13 2Z" fill="#4a5240"/><path d="M13 2C9 7 4 12 4 18C4 25 8 29 13 30C18 29 22 25 22 18C22 12 17 7 13 2Z" fill="none" stroke="#c8b99a" stroke-width="0.7" opacity="0.55"/><path d="M13 2C16 7 19 12 18 18C17 22 15 26 12 26" stroke="#c8b99a" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.75"/><rect x="11" y="30" width="4" height="5" rx="1.5" fill="#4a5240"/></svg>
+      </div>
+      <div class="hdr-wm">Prana</div>
+      <div class="hdr-div"></div>
+      <div class="hdr-tl">Train smarter, breathe power</div>
+    </div>
+    <div class="hdr-r">
+      <div class="lang-tog">
+        <button class="lang-btn active" id="langEN" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="langHL" onclick="setLang('hl')">Hinglish</button>
+      </div>
+      <div class="mtog">
+        <button class="mtog-b active" id="chatModeBtn" onclick="setVoiceMode('chat')">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H9l-3 3v-3H3a1 1 0 01-1-1V3z"/></svg>Chat
+        </button>
+        <button class="mtog-b" id="voiceModeBtn" onclick="setVoiceMode('voice')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="1" width="6" height="8" rx="3" fill="currentColor" stroke="none"/><path d="M2 8a6 6 0 0012 0M8 14v2"/></svg>Voice
+        </button>
+      </div>
+      <button id="pwaBtn" onclick="installPWA()">⬇ Install App</button>
+      <div class="ubtn" id="usrBtn" onclick="toggleMenu()">P</div>
+      <div class="umenu" id="usrMenu">
+        <div class="umenu-em" id="usrEmail">guest</div>
+        <button class="mi" onclick="newSession()">↺ &nbsp;New session</button>
+        <button class="mi" onclick="showOnboarding()">◎ &nbsp;Setup profile</button>
+        <button class="mi d" onclick="doLogout()">→ &nbsp;Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" id="tab-chat" onclick="switchPanel('chat')">
+      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 3a1 1 0 011-1h10a1 1 0 011 1v7a1 1 0 01-1 1H9l-3 3v-3H3a1 1 0 01-1-1V3z"/></svg>Chat
+    </button>
+    <button class="tab-btn" id="tab-coach" onclick="switchPanel('coach')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.314 2.686-6 6-6s6 2.686 6 6"/></svg>Coach
+    </button>
+    <button class="tab-btn" id="tab-posture" onclick="switchPanel('posture')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 2v12M4 6l4-4 4 4M5 14h6"/></svg>Form Check
+    </button>
+    <button class="tab-btn" id="tab-food" onclick="switchPanel('food')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 3l10 0M3 8l10 0M5 13l6 0"/></svg>Nutrition
+    </button>
+    <button class="tab-btn" id="tab-timer" onclick="switchPanel('timer')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="9" r="5"/><path d="M8 6v3l2 1M6 2h4"/></svg>Timer
+    </button>
+    <button class="tab-btn" id="tab-progress" onclick="switchPanel('progress')">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 12l4-4 3 3 5-7"/></svg>Progress
+    </button>
+  </div>
+
+  <div class="main">
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sbs">
+        <div class="sbl">Your profile</div>
+        <div class="pfr">
+          <input class="pi" id="pAge" type="number" placeholder="Age">
+          <select class="pi" id="pGen" style="cursor:pointer"><option value="">Gender</option><option value="male">Male</option><option value="female">Female</option></select>
+        </div>
+        <div class="pfr">
+          <input class="pi" id="pWt" type="number" placeholder="Weight kg">
+          <input class="pi" id="pHt" type="number" placeholder="Height cm">
+        </div>
+        <select class="ps" id="pAct"><option value="">Activity level</option><option value="sedentary">Sedentary</option><option value="light">Light (1–3×/wk)</option><option value="moderate">Moderate (3–5×/wk)</option><option value="active">Active (6–7×/wk)</option><option value="very_active">Athlete</option></select>
+        <select class="ps" id="pGoal"><option value="">Goal</option><option value="muscle_gain">Muscle Gain</option><option value="fat_loss">Fat Loss</option><option value="recomposition">Recomposition</option><option value="strength">Strength</option><option value="endurance">Endurance</option></select>
+        <select class="ps" id="pLvl"><option value="">Fitness level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select>
+        <button class="pfbtn" onclick="saveProfile()">Save profile</button>
+      </div>
+      <div class="sbs" id="metSection" style="display:none">
+        <div class="sbl">Your metrics</div>
+        <div class="met-grid" id="metGrid"></div>
+      </div>
+      <div style="padding:8px 0 14px">
+        <div class="sbl" style="padding:0 13px 3px">Quick actions</div>
+        <button class="qb" onclick="qp('Create a weekly workout plan for my goal and fitness level')"><span class="qi">💪</span>Workout plan</button>
+        <button class="qb" onclick="qp('Create a 7-day meal plan with exact macros for my goal')"><span class="qi">🥗</span>Meal plan</button>
+        <button class="qb" onclick="qp('Calculate my BMI TDEE and daily protein target showing all formulas')"><span class="qi">📊</span>My metrics</button>
+        <button class="qb" onclick="qp('Build a 30-day progressive transformation challenge for my level')"><span class="qi">🔥</span>30-day challenge</button>
+        <button class="qb" onclick="qp('Evidence-based supplement stack for my goal with exact dosages')"><span class="qi">💊</span>Supplements</button>
+        <button class="qb" onclick="qp('Give me a complete sleep and recovery optimization protocol')"><span class="qi">😴</span>Recovery</button>
+        <button class="qb" onclick="switchPanel('coach')" style="color:var(--beige2)"><span class="qi">🧑‍💼</span>Personal Coach</button>
+        <button class="qb" onclick="switchPanel('posture')" style="color:var(--beige2)"><span class="qi">📷</span>Form Check</button>
+        <button class="qb" onclick="switchPanel('food')" style="color:var(--beige2)"><span class="qi">🍎</span>Scan Food</button>
+        <div class="sdiv"></div>
+        <button class="qb" onclick="newSession()" style="color:var(--txt4)"><span class="qi">↺</span>New session</button>
+      </div>
+    </div>
+
+    <!-- ── CHAT PANEL ── -->
+    <div class="panel active" id="panel-chat">
+      <div class="chat-wrap">
+        <div class="bg-logo">
+          <svg viewBox="0 0 200 240" fill="none">
+            <path d="M100 12C72 38 44 66 44 98C44 134 68 158 100 165C132 158 156 134 156 98C156 66 128 38 100 12Z" fill="#4a5240" opacity="0.16"/>
+            <path d="M100 12C72 38 44 66 44 98C44 134 68 158 100 165C132 158 156 134 156 98C156 66 128 38 100 12Z" fill="none" stroke="#c8b99a" stroke-width="0.7" opacity="0.18"/>
+            <path d="M100 32C78 54 62 74 62 96C62 120 76 138 100 144C124 138 138 120 138 96C138 74 122 54 100 32Z" fill="#4a5240" opacity="0.1"/>
+            <path d="M100 12C118 42 134 68 129 96C124 120 110 138 93 136" stroke="#c8b99a" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.28"/>
+            <path d="M100 60C88 72 76 84 74 96" stroke="#c8b99a" stroke-width="0.6" opacity="0.13" stroke-linecap="round"/>
+            <path d="M100 60C112 72 122 84 124 96" stroke="#c8b99a" stroke-width="0.6" opacity="0.13" stroke-linecap="round"/>
+            <rect x="93" y="165" width="14" height="32" rx="5" fill="#4a5240" opacity="0.18"/>
+            <circle cx="100" cy="95" r="68" fill="none" stroke="#c8b99a" stroke-width="0.4" stroke-dasharray="3 8" opacity="0.1"/>
+            <circle cx="100" cy="95" r="85" fill="none" stroke="#fdfcfa" stroke-width="0.3" stroke-dasharray="1 12" opacity="0.06"/>
+          </svg>
+          <div class="bg-wm">Prana</div>
+        </div>
+        <div class="spkbnr" id="speakBanner">
+          <div class="spk-info"><div class="swave"><div class="sbar"></div><div class="sbar"></div><div class="sbar"></div><div class="sbar"></div><div class="sbar"></div></div>Prana is speaking</div>
+          <button class="stop-btn" onclick="stopSpeak()">Stop</button>
+        </div>
+        <div class="msgs" id="msgs"></div>
+        <div class="inp-area">
+          <div class="inp-row">
+            <input type="text" id="ci" placeholder="Ask Prana anything about fitness…">
+            <button class="mic-btn" id="micBtn" onclick="toggleMic()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3M8 22h8"/></svg></button>
+            <button class="send-btn" id="sendBtn" onclick="send()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+          <div class="chips-row">
+            <span class="chip" onclick="qp('Best exercises for chest and shoulders')">Chest & shoulders</span>
+            <span class="chip" onclick="qp('High protein Indian meals under 500 calories')">High protein meals</span>
+            <span class="chip" onclick="qp('How to lose belly fat effectively')">Lose belly fat</span>
+            <span class="chip" onclick="qp('Pre and post workout nutrition guide')">Workout nutrition</span>
+            <span class="chip" onclick="qp('How much water should I drink daily')">Hydration</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── COACH PANEL ── -->
+    <div class="panel" id="panel-coach">
+      <div class="coach-wrap">
+        <div class="csec" id="coachOnboarding">
+          <div class="csec-hdr"><h3 id="coachObTitle">Coaching Assessment</h3><span class="badge" id="obStepBadge">Step 1 of 8</span></div>
+          <div class="csec-body">
+            <div class="ob-progress-bar" id="coachObProgress" style="margin-bottom:16px"></div>
+            <div id="coachObArea"></div>
+          </div>
+        </div>
+        <div class="csec" id="coachPlan" style="display:none">
+          <div class="csec-hdr"><h3>Your Weekly Program</h3><span class="badge" id="planDateBadge"></span></div>
+          <div class="csec-body">
+            <div class="plan-box" id="planBox">Generating your program…</div>
+            <button class="pfbtn" style="margin-top:11px" onclick="generatePlan()">↻ Regenerate</button>
+          </div>
+        </div>
+        <div class="csec" id="coachCheckin" style="display:none">
+          <div class="csec-hdr"><h3>Daily Check-in</h3><span class="badge" id="checkinDateBadge"></span></div>
+          <div class="csec-body">
+            <div class="ci-grid">
+              <div class="ci-field"><label>Energy level</label><div class="range-row"><input type="range" min="1" max="5" value="3" id="energySlider" oninput="document.getElementById('energyVal').textContent=this.value"><span class="range-v" id="energyVal">3</span></div></div>
+              <div class="ci-field"><label>Soreness level</label><div class="range-row"><input type="range" min="1" max="5" value="2" id="sorenessSlider" oninput="document.getElementById('sorenessVal').textContent=this.value"><span class="range-v" id="sorenessVal">2</span></div></div>
+            </div>
+            <div class="tog-row"><div class="tog" id="completedTog" onclick="this.classList.toggle('on')"></div><span class="tog-lbl">Completed today's workout</span></div>
+            <textarea class="ob-inp-coach" placeholder="Notes — sore spots, PRs, how you felt…" id="ciNotes" rows="2" style="resize:none"></textarea>
+            <button class="ci-submit" onclick="submitCheckin()">Submit check-in</button>
+            <div class="fb-box" id="feedbackBox"></div>
+            <div style="margin-top:14px"><div class="sbl">This week's streak</div><div class="streak-row" id="streakRow"></div></div>
+          </div>
+        </div>
+        <div class="csec" id="coachChat" style="display:none">
+          <div class="csec-hdr"><h3>Ask Your Coach</h3></div>
+          <div class="csec-body">
+            <div class="msgs" id="coachMsgs" style="max-height:260px;padding:0;gap:10px;margin-bottom:10px"></div>
+            <div class="inp-row" style="border-radius:var(--r)">
+              <input type="text" id="coachCi" placeholder="Ask your coach…" style="flex:1;background:none;border:none;outline:none;color:var(--ivory);font-family:'Outfit',sans-serif;font-size:14px;font-weight:300">
+              <button class="send-btn" onclick="sendCoachMsg()" style="width:30px;height:30px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── POSTURE PANEL ── -->
+    <div class="panel" id="panel-posture">
+      <div class="posture-wrap">
+        <div class="csec">
+          <div class="csec-hdr"><h3>Form Check</h3><span class="badge">AI Biomechanics Analysis</span></div>
+          <div class="csec-body">
+            <div class="pm-tabs">
+              <button class="pm-tab active" id="pmPhoto" onclick="setPostureMode('photo')">📷 Photo / Upload</button>
+              <button class="pm-tab" id="pmCamera" onclick="setPostureMode('camera')">🎥 Live Camera + Skeleton</button>
+            </div>
+            <!-- Photo mode -->
+            <div id="photoMode">
+              <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" accept="image/*" capture="environment" onchange="handleFile(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2">
+                <div id="uploadPlaceholder"><div class="upload-ico">📸</div><div class="upload-t">Take or upload a photo</div><div class="upload-s">Snap mid-exercise or upload from gallery</div></div>
+                <img id="previewImg" class="prev-img" style="display:none">
+              </div>
+              <input class="hint-inp" id="exerciseHint" placeholder="Exercise name — e.g. squat, deadlift, pushup (helps accuracy)">
+              <div style="font-size:11px;color:var(--olive-l);margin-top:6px;font-family:'DM Mono',monospace">TIP: Side-on photo for squats/deadlifts · Front-on for bench/overhead press</div>
+              <button class="anl-btn" id="analyzeBtn" onclick="analyzePhoto()" disabled>Analyze My Form</button>
+            </div>
+            <!-- Camera mode -->
+            <div id="cameraMode" style="display:none">
+              <div class="cam-wrap">
+                <video id="camFeed" autoplay muted playsinline></video>
+                <canvas id="poseCanvas"></canvas>
+                <div class="angle-alert" id="angleAlert"></div>
+              </div>
+              <div class="cam-ctrls">
+                <button class="cam-btn start" id="camStartBtn" onclick="startCamera()">Start Camera</button>
+                <button class="cam-btn snap" id="camSnapBtn" onclick="snapAndAnalyze()" disabled>📸 Snap & Analyze</button>
+                <button class="cam-btn stop" id="camStopBtn" onclick="stopCamera()" disabled>Stop</button>
+              </div>
+              <div class="cam-status"><div class="cam-dot" id="camDot"></div><span id="camStatusTxt">Camera off</span></div>
+              <input class="hint-inp" id="camExHint" placeholder="Exercise name (optional — improves analysis accuracy)" style="margin-top:10px">
+            </div>
+          </div>
+        </div>
+        <div class="csec" id="anlSection" style="display:none">
+          <div class="csec-hdr"><h3>Form Analysis</h3><span class="badge">llama-3.2 vision</span></div>
+          <div class="csec-body"><div class="anl-result on" id="anlResult"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FOOD / NUTRITION PANEL ── -->
+    <div class="panel" id="panel-food">
+      <div class="food-wrap">
+        <div class="csec">
+          <div class="csec-hdr"><h3>Nutrition Scanner</h3><span class="badge">AI + Open Food Facts</span></div>
+          <div class="csec-body">
+            <div class="food-mode-tabs">
+              <button class="food-tab active" id="foodTabPhoto" onclick="setFoodMode('photo')">📸 Scan Food Photo</button>
+              <button class="food-tab" id="foodTabBarcode" onclick="setFoodMode('barcode')">🔢 Barcode Lookup</button>
+            </div>
+            <!-- Food photo mode -->
+            <div id="foodPhotoMode">
+              <div class="upload-zone" id="foodUploadZone">
+                <input type="file" id="foodFileInput" accept="image/*" capture="environment" onchange="handleFoodFile(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2">
+                <div id="foodUploadPlaceholder"><div class="upload-ico">🍛</div><div class="upload-t">Take a photo of your meal</div><div class="upload-s">Works great with Indian food — dal, roti, biryani, sabzi</div></div>
+                <img id="foodPreviewImg" class="prev-img" style="display:none">
+              </div>
+              <button class="anl-btn" id="foodAnalyzeBtn" onclick="analyzeFoodPhoto()" disabled style="margin-top:11px">Scan Nutrition</button>
+            </div>
+            <!-- Barcode mode -->
+            <div id="foodBarcodeMode" style="display:none">
+              <input class="barcode-inp" id="barcodeInput" type="number" placeholder="Enter barcode number (EAN/UPC)">
+              <button class="anl-btn" onclick="lookupBarcode()" style="margin-top:0">Look Up Product</button>
+              <div style="font-size:11px;color:var(--txt4);margin-top:8px;font-family:'DM Mono',monospace;text-align:center">Scan with phone camera or type the barcode number from the package</div>
+            </div>
+          </div>
+        </div>
+        <!-- Food result -->
+        <div class="csec" id="foodResultSection" style="display:none">
+          <div class="csec-hdr"><h3>Nutrition Info</h3><span class="badge" id="foodResultBadge">per serving</span></div>
+          <div class="csec-body">
+            <div class="food-result-card on" id="foodResultCard">
+              <div class="food-name" id="foodName">—</div>
+              <div class="food-brand" id="foodBrand"></div>
+              <div class="macro-row">
+                <div class="macro-box"><div class="macro-val" id="fCal">—</div><div class="macro-lbl">CALORIES</div></div>
+                <div class="macro-box"><div class="macro-val" id="fProt">—</div><div class="macro-lbl">PROTEIN</div></div>
+                <div class="macro-box"><div class="macro-val" id="fCarb">—</div><div class="macro-lbl">CARBS</div></div>
+                <div class="macro-box"><div class="macro-val" id="fFat">—</div><div class="macro-lbl">FAT</div></div>
+              </div>
+              <div id="foodAiAnalysis" style="font-size:13.5px;line-height:1.7;color:var(--txt2);font-weight:300;margin-bottom:12px"></div>
+              <button class="add-food-btn" onclick="addFoodToLog()">+ Add to daily log</button>
+            </div>
+          </div>
+        </div>
+        <!-- Daily food log -->
+        <div class="csec" id="dailyFoodLog">
+          <div class="csec-hdr"><h3>Today's Log</h3><span class="badge" id="dailyCalBadge">0 kcal</span></div>
+          <div class="csec-body">
+            <div id="foodLogItems" style="font-size:13px;color:var(--txt3)">No items logged yet. Scan a food above.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── WORKOUT TIMER PANEL ── -->
+    <div class="panel" id="panel-timer">
+      <div class="timer-wrap">
+        <div class="csec">
+          <div class="csec-hdr"><h3>Workout Timer</h3><span class="badge" id="timerModeBadge">Rest timer</span></div>
+          <div class="csec-body">
+            <div class="timer-display">
+              <div class="timer-time" id="timerDisplay">01:30</div>
+              <div class="timer-label" id="timerLabel">REST</div>
+            </div>
+            <div class="preset-row">
+              <span class="preset" onclick="setTimer(30)">30s</span>
+              <span class="preset" onclick="setTimer(60)">60s</span>
+              <span class="preset" onclick="setTimer(90)">90s</span>
+              <span class="preset" onclick="setTimer(120)">2m</span>
+              <span class="preset" onclick="setTimer(180)">3m</span>
+              <span class="preset" onclick="setTimer(300)">5m</span>
+            </div>
+            <div class="timer-ctrls">
+              <button class="t-btn start" id="timerStartBtn" onclick="toggleTimer()">Start</button>
+              <button class="t-btn reset" onclick="resetTimer()">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="csec">
+          <div class="csec-hdr"><h3>Log Workout Session</h3></div>
+          <div class="csec-body">
+            <div class="pfr" style="margin-bottom:10px">
+              <input class="pi" id="sessionName" placeholder="Session name (e.g. Push day)">
+              <input class="pi" id="sessionDuration" type="number" placeholder="Duration (min)">
+            </div>
+            <div id="exerciseList">
+              <div class="ex-row">
+                <input class="ex-inp" placeholder="Exercise name" onchange="updateExLabel(this)">
+                <input class="ex-num" type="number" placeholder="Sets" min="1">
+                <input class="ex-num" type="number" placeholder="Reps" min="1">
+                <input class="ex-num" type="number" placeholder="kg" min="0">
+                <button class="ex-del" onclick="removeEx(this)">×</button>
+              </div>
+            </div>
+            <button class="add-ex-btn" onclick="addExRow()">+ Add exercise</button>
+            <button class="log-session-btn" onclick="logSession()">Save Session</button>
+          </div>
+        </div>
+        <div class="csec" id="recentSessionsSection">
+          <div class="csec-hdr"><h3>Recent Sessions</h3></div>
+          <div class="csec-body"><div id="recentSessions" style="font-size:13px;color:var(--txt3)">No sessions logged yet.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROGRESS PANEL ── -->
+    <div class="panel" id="panel-progress">
+      <div class="progress-wrap">
+        <div class="csec">
+          <div class="csec-hdr"><h3>Log Progress</h3></div>
+          <div class="csec-body">
+            <div class="log-form">
+              <select class="log-inp" id="logType">
+                <option value="weight">Weight (kg)</option>
+                <option value="body_fat">Body Fat (%)</option>
+                <option value="chest">Chest (cm)</option>
+                <option value="waist">Waist (cm)</option>
+                <option value="hips">Hips (cm)</option>
+                <option value="arms">Arms (cm)</option>
+                <option value="pr">Strength PR (kg)</option>
+              </select>
+              <input class="log-inp" type="number" id="logValue" placeholder="Value" step="0.1">
+              <button class="log-btn" onclick="logProgress()">Log</button>
+            </div>
+            <input class="ob-inp-coach" id="logExercise" placeholder="Exercise name (for PR only)" style="display:none;margin-bottom:8px">
+            <input class="ob-inp-coach" id="logNotes" placeholder="Notes (optional)" style="margin-bottom:0">
+          </div>
+        </div>
+        <div class="csec">
+          <div class="csec-hdr"><h3>Progress Charts</h3></div>
+          <div class="csec-body">
+            <div class="chart-tabs">
+              <button class="ctab active" onclick="showChart('weight')">Weight</button>
+              <button class="ctab" onclick="showChart('body_fat')">Body Fat %</button>
+              <button class="ctab" onclick="showChart('waist')">Waist</button>
+              <button class="ctab" onclick="showChart('pr')">Strength PRs</button>
+            </div>
+            <div class="chart-container"><canvas id="progressChart" role="img" aria-label="Progress chart over time"></canvas></div>
+            <div id="noDataMsg" style="text-align:center;font-size:13px;color:var(--txt4);padding:20px 0;display:none">No data yet. Log your first entry above.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Chart.js + TensorFlow -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.10.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js"></script>
+
+<script>
+// ═══════════════════════════════════════════════
+const BACKEND = "";
+// ═══════════════════════════════════════════════
+
+// ── State ────────────────────────────────────
+let userId=null,userEmail=null,sessId=gs(),voiceMode=false,speaking=false,listening=false;
+let profile={},coachAnswers={},obStep=0,lang='en',recog=null;
+let cameraStream=null,detector=null,animFrame=null;
+let uploadedImgB64=null,foodImgB64=null;
+let timerInterval=null,timerSeconds=90,timerRunning=false,timerOriginal=90;
+let progressLogs=[],foodLog=[],dailyCalories=0;
+let progressChart=null;
+
+// Indian food database for accuracy boost
+const INDIAN_FOODS={
+  "dal":{"cal":116,"prot":9,"carb":20,"fat":0.4,"per":"100g"},
+  "roti":{"cal":120,"prot":3.5,"carb":22,"fat":2.5,"per":"1 roti (40g)"},
+  "rice":{"cal":130,"prot":2.7,"carb":28,"fat":0.3,"per":"100g cooked"},
+  "paneer":{"cal":265,"prot":18,"carb":3.5,"fat":20,"per":"100g"},
+  "chicken":{"cal":165,"prot":31,"carb":0,"fat":3.6,"per":"100g cooked"},
+  "egg":{"cal":155,"prot":13,"carb":1.1,"fat":11,"per":"2 eggs"},
+  "dosa":{"cal":168,"prot":3.8,"carb":32,"fat":3.2,"per":"1 dosa"},
+  "idli":{"cal":58,"prot":2,"carb":12,"fat":0.2,"per":"1 idli"},
+  "biryani":{"cal":290,"prot":12,"carb":40,"fat":8,"per":"1 cup (200g)"},
+  "chole":{"cal":164,"prot":9,"carb":27,"fat":3,"per":"100g"},
+  "sabzi":{"cal":80,"prot":2.5,"carb":10,"fat":3.5,"per":"100g"},
+  "samosa":{"cal":260,"prot":4,"carb":30,"fat":14,"per":"1 piece"},
+  "paratha":{"cal":200,"prot":4,"carb":28,"fat":8,"per":"1 paratha"},
+  "lassi":{"cal":150,"prot":6,"carb":20,"fat":5,"per":"1 glass"},
+  "khichdi":{"cal":145,"prot":5,"carb":28,"fat":2,"per":"100g"}
+};
+
+function gs(){return "S-"+Math.random().toString(36).substring(2,10).toUpperCase()}
+
+// ── PWA ───────────────────────────────────────
+function installPWA(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('pwaBtn').style.display='none'})}}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})})}
+
+// ── ONBOARDING ────────────────────────────────
+const QUICK_OB = [
+  {q:"What's your primary goal?", key:"goal", opts:["Muscle gain","Fat loss","Strength","Endurance","General health"]},
+  {q:"How often do you train per week?", key:"days_per_week", opts:["1–2 days","3–4 days","5–6 days","Daily"]},
+  {q:"What's your current fitness level?", key:"level", opts:["Beginner","Intermediate","Advanced"]},
+];
+
+let obCurrentStep=0;
+
+function showOnboarding(){
+  const hasProfile=profile.goal&&profile.level;
+  if(hasProfile)return;
+  obCurrentStep=0;
+  document.getElementById('onboardOverlay').style.display='flex';
+  renderObStep();
+}
+
+function renderObStep(){
+  const step=QUICK_OB[obCurrentStep];
+  const bar=document.getElementById('obProgressBar');
+  bar.innerHTML=QUICK_OB.map((_,i)=>`<div class="ob-prog-dot${i<obCurrentStep?' done':i===obCurrentStep?' active':''}"></div>`).join('');
+  document.getElementById('obTitle').textContent=`Step ${obCurrentStep+1} of ${QUICK_OB.length}`;
+  document.getElementById('obSubtitle').textContent=step.q;
+  const area=document.getElementById('obQuestionArea');
+  area.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">`+
+    step.opts.map(o=>`<button onclick="selectObOpt(this,'${o}')" style="padding:8px 16px;border-radius:50px;border:1px solid var(--border);background:var(--black3);color:var(--txt2);font-family:'Outfit',sans-serif;font-size:13px;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--beige)'" onmouseout="if(!this.dataset.sel)this.style.borderColor='var(--border)'">${o}</button>`).join('')+
+    `</div>
+    <div class="ob-btn-row"><button class="ob-next-btn" id="obNextBtn" onclick="nextObStep()" disabled style="opacity:.4;cursor:not-allowed">Continue →</button></div>`;
+}
+
+function selectObOpt(btn,val){
+  btn.parentElement.querySelectorAll('button').forEach(b=>{b.style.background='var(--black3)';b.style.borderColor='var(--border)';b.style.color='var(--txt2)';delete b.dataset.sel});
+  btn.style.background='var(--olive)';btn.style.borderColor='var(--olive2)';btn.style.color='var(--beige)';btn.dataset.sel='1';
+  const nextBtn=document.getElementById('obNextBtn');nextBtn.disabled=false;nextBtn.style.opacity='1';nextBtn.style.cursor='pointer';
+  const step=QUICK_OB[obCurrentStep];
+  // Map to profile keys
+  if(step.key==='goal'){
+    const map={'Muscle gain':'muscle_gain','Fat loss':'fat_loss','Strength':'strength','Endurance':'endurance','General health':'general'};
+    profile.goal=map[val]||val.toLowerCase().replace(' ','_');
+  } else if(step.key==='level'){
+    profile.level=val.toLowerCase();
+  } else {
+    profile[step.key]=val;
+  }
+}
+
+function nextObStep(){
+  obCurrentStep++;
+  if(obCurrentStep>=QUICK_OB.length){
+    document.getElementById('onboardOverlay').style.display='none';
+    // Update sidebar dropdowns
+    if(profile.goal){const el=document.getElementById('pGoal');if(el)for(let o of el.options)if(o.value===profile.goal)o.selected=true}
+    if(profile.level){const el=document.getElementById('pLvl');if(el)for(let o of el.options)if(o.value===profile.level)o.selected=true}
+    addMsg('ai',`Your profile is set — goal: <b>${(profile.goal||'').replace('_',' ')}</b>, level: <b>${profile.level||''}</b>. All my responses are now calibrated to you.<br><br><em>What shall we work on first?</em>`,null);
+  } else {
+    renderObStep();
+  }
+}
+
+function skipOnboard(){document.getElementById('onboardOverlay').style.display='none'}
+
+// ── AUTH ──────────────────────────────────────
+function switchTab(t){
+  document.getElementById('loginForm').style.display=t==='login'?'block':'none';
+  document.getElementById('regForm').style.display=t==='register'?'block':'none';
+  document.getElementById('loginTab').classList.toggle('active',t==='login');
+  document.getElementById('regTab').classList.toggle('active',t==='register');
+  hideE();
+}
+function showE(m){const e=document.getElementById('authErr');e.textContent=m;e.style.display='block'}
+function hideE(){document.getElementById('authErr').style.display='none'}
+
+async function doLogin(){
+  const em=document.getElementById('loginEmail').value.trim(),pw=document.getElementById('loginPass').value;
+  if(!em||!pw){showE('Please enter email and password.');return}
+  const btn=document.getElementById('loginBtn');btn.disabled=true;btn.textContent='Signing in…';
+  try{
+    const r=await fetch(`${BACKEND||location.origin}/auth/login`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})});
+    const d=await r.json();if(!r.ok)throw new Error(d.detail||'Login failed');
+    setUser(d.user.id,d.user.email);
+    if(d.profile&&Object.keys(d.profile).length>0){profile=d.profile;rmx();populateSidebarFromProfile()}
+    enterApp();
+  }catch(e){showE(e.message);btn.disabled=false;btn.textContent='Sign in'}
+}
+
+async function doRegister(){
+  const nm=document.getElementById('regName').value.trim(),em=document.getElementById('regEmail').value.trim(),pw=document.getElementById('regPass').value;
+  if(!em||!pw){showE('Fill in all fields.');return}if(pw.length<6){showE('Password min 6 characters.');return}
+  const btn=document.getElementById('regBtn');btn.disabled=true;btn.textContent='Creating…';
+  try{
+    const r=await fetch(`${BACKEND||location.origin}/auth/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw,name:nm})});
+    const d=await r.json();if(!r.ok)throw new Error(d.detail||'Registration failed');
+    setUser(d.user.id,d.user.email||em);enterApp();
+  }catch(e){showE(e.message);btn.disabled=false;btn.textContent='Create account'}
+}
+
+function skipAuth(){setUser('guest_'+Math.random().toString(36).substring(2,8),'guest');enterApp()}
+
+async function doLogout(){
+  try{await fetch(`${BACKEND||location.origin}/auth/logout`,{method:'POST'})}catch(e){}
+  userId=null;userEmail=null;profile={};
+  document.getElementById('msgs').innerHTML='';
+  document.getElementById('metSection').style.display='none';
+  document.getElementById('appScreen').classList.remove('visible');
+  document.getElementById('authScreen').style.display='flex';
+  document.getElementById('usrMenu').classList.remove('open');
+  hideE();stopCamera();
+  document.getElementById('loginBtn').disabled=false;
+  document.getElementById('loginBtn').textContent='Sign in';
+}
+
+function setUser(id,em){
+  userId=id;userEmail=em;
+  const i=em==='guest'?'G':em[0].toUpperCase();
+  document.getElementById('usrBtn').textContent=i;
+  document.getElementById('usrEmail').textContent=em;
+}
+
+function enterApp(){
+  document.getElementById('authScreen').style.display='none';
+  document.getElementById('appScreen').classList.add('visible');
+  initCoach();buildStreak();loadProgressLogs();
+  // Show onboarding if no profile
+  setTimeout(()=>{
+    const hasProfile=profile.goal&&profile.level;
+    if(!hasProfile)showOnboarding();
+    else welcome();
+  },500);
+}
+
+function populateSidebarFromProfile(){
+  if(profile.age)document.getElementById('pAge').value=profile.age;
+  if(profile.gender){const el=document.getElementById('pGen');for(let o of el.options)if(o.value===profile.gender)o.selected=true}
+  if(profile.weight_kg)document.getElementById('pWt').value=profile.weight_kg;
+  if(profile.height_cm)document.getElementById('pHt').value=profile.height_cm;
+  if(profile.activity_level){const el=document.getElementById('pAct');for(let o of el.options)if(o.value===profile.activity_level)o.selected=true}
+  if(profile.goal){const el=document.getElementById('pGoal');for(let o of el.options)if(o.value===profile.goal)o.selected=true}
+  if(profile.level){const el=document.getElementById('pLvl');for(let o of el.options)if(o.value===profile.level)o.selected=true}
+}
+
+function toggleMenu(){document.getElementById('usrMenu').classList.toggle('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('#usrBtn')&&!e.target.closest('#usrMenu'))document.getElementById('usrMenu').classList.remove('open')});
+
+// ── LANGUAGE ──────────────────────────────────
+function setLang(l){
+  lang=l;
+  document.getElementById('langEN').classList.toggle('active',l==='en');
+  document.getElementById('langHL').classList.toggle('active',l==='hl');
+}
+
+// ── PANEL & VOICE ─────────────────────────────
+function switchPanel(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(`panel-${name}`).classList.add('active');
+  document.getElementById(`tab-${name}`).classList.add('active');
+  if(name!=='posture')stopCamera();
+}
+
+function setVoiceMode(m){
+  voiceMode=m==='voice';
+  document.getElementById('chatModeBtn').classList.toggle('active',!voiceMode);
+  document.getElementById('voiceModeBtn').classList.toggle('active',voiceMode);
+  if(!voiceMode)stopSpeak();
+}
+
+// ── TTS ───────────────────────────────────────
+const synth=window.speechSynthesis;
+function bv(){const vs=synth.getVoices();return vs.find(v=>/Daniel|David|Alex|Google UK English Male|Microsoft David/i.test(v.name)&&v.lang.startsWith('en'))||vs.find(v=>v.lang.startsWith('en-GB'))||vs.find(v=>v.lang.startsWith('en'))||vs[0]}
+function speak(t){
+  if(!voiceMode||!t)return;synth.cancel();
+  const c=t.replace(/<[^>]+>/g,'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/#{1,3} /g,'').replace(/\n\n+/g,'. ').replace(/\n/g,', ').substring(0,520);
+  const u=new SpeechSynthesisUtterance(c);u.voice=bv();u.rate=0.9;u.pitch=0.86;u.volume=1;
+  u.onstart=()=>{speaking=true;document.getElementById('speakBanner').classList.add('on')};
+  u.onend=u.onerror=()=>{speaking=false;document.getElementById('speakBanner').classList.remove('on')};
+  synth.speak(u);
+}
+function stopSpeak(){synth.cancel();speaking=false;document.getElementById('speakBanner').classList.remove('on')}
+function spkI(){return`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>`}
+function stpI(){return`<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`}
+function reSpeak(btn,enc){
+  if(speaking){stopSpeak();document.querySelectorAll('.spkbtn').forEach(b=>{b.classList.remove('on');b.innerHTML=spkI()+'Speak'});return}
+  document.querySelectorAll('.spkbtn').forEach(b=>{b.classList.remove('on');b.innerHTML=spkI()+'Speak'});
+  btn.classList.add('on');btn.innerHTML=stpI()+'Stop';
+  const u=new SpeechSynthesisUtterance(decodeURIComponent(enc).replace(/<[^>]+>/g,'').replace(/\*\*(.*?)\*\*/g,'$1').replace(/\n/g,', ').substring(0,520));
+  u.voice=bv();u.rate=0.9;u.pitch=0.86;
+  u.onstart=()=>{speaking=true;document.getElementById('speakBanner').classList.add('on')};
+  u.onend=u.onerror=()=>{speaking=false;document.getElementById('speakBanner').classList.remove('on');btn.classList.remove('on');btn.innerHTML=spkI()+'Speak'};
+  synth.speak(u);
+}
+
+// ── STT ───────────────────────────────────────
+function initR(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  recog=new SR();recog.lang='en-US';recog.continuous=false;recog.interimResults=true;
+  recog.onresult=e=>{const t=Array.from(e.results).map(r=>r[0].transcript).join('');document.getElementById('ci').value=t;if(e.results[0].isFinal){stopL();setTimeout(send,300)}};
+  recog.onerror=recog.onend=stopL;
+}
+function toggleMic(){listening?stopL():startL()}
+function startL(){if(!recog)initR();if(!recog){alert('Voice input requires Chrome or Edge.');return}stopSpeak();recog.start();listening=true;const b=document.getElementById('micBtn');b.classList.add('on');b.innerHTML=`<svg viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3M8 22h8" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`}
+function stopL(){recog?.stop();listening=false;const b=document.getElementById('micBtn');b.classList.remove('on');b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0014 0M12 19v3M8 22h8"/></svg>`}
+
+// ── PROFILE ───────────────────────────────────
+function saveProfile(){
+  const a=document.getElementById('pAge').value,g=document.getElementById('pGen').value,
+        w=document.getElementById('pWt').value,h=document.getElementById('pHt').value,
+        ac=document.getElementById('pAct').value,go=document.getElementById('pGoal').value,
+        l=document.getElementById('pLvl').value;
+  if(a)profile.age=parseInt(a);if(g)profile.gender=g;if(w)profile.weight_kg=parseFloat(w);
+  if(h)profile.height_cm=parseFloat(h);if(ac)profile.activity_level=ac;if(go)profile.goal=go;if(l)profile.level=l;
+  rmx();
+  const pts=[];if(a&&g)pts.push(`${a}yo ${g}`);if(w&&h)pts.push(`${w}kg, ${h}cm`);if(go)pts.push(go.replace('_',' '));if(l)pts.push(l);
+  qp(`Profile updated: ${pts.join(', ')}. Build my personalized plan.`);
+}
+
+function cm(p){
+  const h=p.height_cm/100,bmi=+(p.weight_kg/(h*h)).toFixed(1);
+  const bmr=Math.round(10*p.weight_kg+6.25*p.height_cm-5*p.age+(p.gender==='male'?5:-161));
+  const m={sedentary:1.2,light:1.375,moderate:1.55,active:1.725,very_active:1.9};
+  const tdee=Math.round(bmr*(m[p.activity_level]||1.55));
+  return{bmi,bmr,tdee,cut:tdee-500,bulk:tdee+300,prot:Math.round(p.weight_kg*2.0)};
+}
+
+function rmx(){
+  if(!profile.weight_kg||!profile.height_cm||!profile.age||!profile.gender)return;
+  const m=cm(profile),c=m.bmi<18.5?'w':m.bmi<25?'':m.bmi<30?'w':'b';
+  document.getElementById('metSection').style.display='block';
+  document.getElementById('metGrid').innerHTML=[{v:m.bmi,l:'BMI',c},{v:m.tdee,l:'TDEE kcal',c:''},{v:m.prot+'g',l:'Protein',c:''},{v:m.cut,l:'Cut kcal',c:''}].map(i=>`<div class="met-tile"><div class="met-v ${i.c}">${i.v}</div><div class="met-l">${i.l}</div></div>`).join('');
+}
+
+// ── FORMAT ────────────────────────────────────
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(t){
+  return esc(t)
+    .replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')
+    .replace(/^### (.+)$/gm,'<div style="font-family:Cormorant Garamond,serif;font-size:15px;font-weight:600;color:var(--beige);margin:13px 0 5px;border-bottom:1px solid var(--border2);padding-bottom:4px">$1</div>')
+    .replace(/^## (.+)$/gm,'<div style="font-family:Cormorant Garamond,serif;font-size:17px;font-weight:500;color:var(--ivory);margin:14px 0 5px">$1</div>')
+    .replace(/^# (.+)$/gm,'<div style="font-family:Cormorant Garamond,serif;font-size:20px;font-weight:400;font-style:italic;color:var(--beige);margin:14px 0 7px">$1</div>')
+    .replace(/^[•\-\*] (.+)$/gm,'<div style="display:flex;gap:8px;padding:2px 0;line-height:1.7"><div style="width:4px;height:4px;border-radius:50%;background:var(--beige);margin-top:10px;flex-shrink:0;opacity:.55"></div><div>$1</div></div>')
+    .replace(/^(\d+)\. (.+)$/gm,'<div style="display:flex;gap:8px;padding:2px 0;line-height:1.7"><div style="font-family:DM Mono,monospace;font-size:11px;color:var(--beige);min-width:17px;margin-top:3px;opacity:.65">$1.</div><div>$2</div></div>')
+    .replace(/`([^`]+)`/g,'<code>$1</code>')
+    .replace(/Coach's tip:/g,'<div style="margin-top:10px;padding:10px 14px;background:rgba(74,82,64,.18);border-left:2px solid var(--olive-l);border-radius:0 8px 8px 0;font-size:13px;color:var(--txt3)"><b style="color:var(--beige2)">Coach\'s tip:</b> ')
+    .replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+}
+
+// ── MESSAGES ──────────────────────────────────
+function qp(t){switchPanel('chat');document.getElementById('ci').value=t;send()}
+
+function addMsg(role,html,raw,container='msgs'){
+  const box=document.getElementById(container),d=document.createElement('div');d.className=`msg ${role}`;
+  const lbl=role==='ai'?'PRANA':'YOU',av=role==='ai'?'P':(userEmail?.[0]?.toUpperCase()||'U');
+  let ex='';
+  if(role==='ai'&&raw&&container==='msgs'){
+    ex=`<div class="spk-row"><button class="spkbtn" onclick="reSpeak(this,'${encodeURIComponent(raw.substring(0,600))}')">${spkI()}Speak</button></div>`;
+    // Add share button if response looks like a plan
+    const isPlan = raw.length > 300 && (
+      /day\s*[1-7]|week\s*[1-4]|workout plan|meal plan|program|routine|sets.{0,10}reps/i.test(raw)
+    );
+    if(isPlan){
+      ex += `<div class="share-row"><button class="share-btn" onclick="sharePlan(this)" data-text="${encodeURIComponent(raw.substring(0,600))}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share this plan
+      </button></div>`;
+    }
+  }
+  d.innerHTML=`<div class="av">${av}</div><div class="msg-inner"><div class="msg-role">${lbl}</div><div class="bubble">${html}${ex}</div></div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+
+function showTyping(id='msgs'){
+  const box=document.getElementById(id),d=document.createElement('div');d.id=`trow-${id}`;d.className='trow';
+  d.innerHTML=`<div class="av" style="background:var(--olive);border:1px solid rgba(200,185,154,.18);font-family:'Cormorant Garamond',serif;font-size:12px;font-weight:600;color:var(--beige)">P</div><div class="tbbl"><span class="ttxt">thinking</span><div class="tdots"><span></span><span></span><span></span></div></div>`;
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function rmTyping(id='msgs'){document.getElementById(`trow-${id}`)?.remove()}
+
+function exS(t){
+  let s={},m;
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*kg/i))s.weight_kg=parseFloat(m[1]);
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*(?:lbs?)/i))s.weight_kg=+(parseFloat(m[1])*.453592).toFixed(1);
+  if(m=t.match(/(\d+(?:\.\d+)?)\s*cm/i))s.height_cm=parseFloat(m[1]);
+  if(m=t.match(/(\d+)\s*(?:years?\s*old|yr|saal)/i))s.age=parseInt(m[1]);
+  if(/\b(male|man|guy)\b/i.test(t))s.gender='male';
+  if(/\b(female|woman|girl)\b/i.test(t))s.gender='female';
+  return s;
+}
+
+// ── CHAT ─────────────────────────────────────
+async function send(){
+  const inp=document.getElementById('ci'),btn=document.getElementById('sendBtn'),txt=inp.value.trim();
+  if(!txt||btn.disabled)return;
+  inp.value='';btn.disabled=true;stopSpeak();
+  addMsg('user',esc(txt));showTyping();
+  Object.assign(profile,exS(txt));rmx();
+
+  // Build Indian food context for accuracy
+  const indianCtx=`\n\n[INDIAN FOOD REFERENCE - use these for accurate estimates]: ${JSON.stringify(INDIAN_FOODS)}`;
+
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessId,message:txt,user_id:userId||'anonymous',user_profile:profile,language:lang})});
+    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.detail||`Error ${r.status}`)}
+    const d=await r.json(),ai=d.response||'Could not process that.';
+    if(d.updated_profile)Object.assign(profile,d.updated_profile);rmx();
+    rmTyping();addMsg('ai',fmt(ai),ai);if(voiceMode)speak(ai);maybeShowReferral();
+  }catch(err){
+    rmTyping();
+    const isOffline = err.message.includes('fetch') || err.message.includes('Failed') || err.message.includes('NetworkError') || err.message.includes('500') || err.message.includes('503');
+    const offlineMsg = isOffline
+      ? 'Prana is waking up — the server was resting. Give it 30 seconds and try again ☕'
+      : 'Connection issue: ' + err.message;
+    addMsg('ai', `<div style="display:flex;align-items:flex-start;gap:10px;padding:4px 0"><div style="font-size:20px">🌿</div><div><div style="color:var(--txt2);font-size:14px;line-height:1.6">${esc(offlineMsg)}</div>${isOffline?'<div style="margin-top:8px"><button onclick="send()" style="background:var(--olive);border:1px solid var(--olive2);color:var(--beige);font-family:Outfit,sans-serif;font-size:12px;padding:5px 14px;border-radius:50px;cursor:pointer;transition:all .15s">Try again</button></div>':''}</div></div>`, '');
+    console.error(err);
+  }
+  btn.disabled=false;inp.focus();
+}
+
+function newSession(){
+  sessId=gs();document.getElementById('msgs').innerHTML='';
+  document.getElementById('usrMenu').classList.remove('open');
+  stopSpeak();setTimeout(welcome,200);
+}
+
+document.getElementById('ci').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.getElementById('coachCi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendCoachMsg()}});
+['loginEmail','loginPass'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()}));
+['regName','regEmail','regPass'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')doRegister()}));
+document.getElementById('barcodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')lookupBarcode()});
+
+// ── WELCOME ───────────────────────────────────
+function welcome(){
+  const n=userEmail&&userEmail!=='guest'?userEmail.split('@')[0]:null,g=n?`Hello, ${n}.`:'Hello.';
+  const profileHint=profile.goal?` Your goal is set to <b>${profile.goal.replace('_',' ')}</b>.`:'';
+  addMsg('ai',`${g} I'm <b>Prana</b> — your AI fitness coach.${profileHint}<br><br>Use the tabs above to access your <b>Personal Coach</b>, <b>Form Check</b>, <b>Nutrition Scanner</b>, <b>Workout Timer</b>, and <b>Progress Charts</b>.<br><br><em>What are we working on today?</em>`,`${g} I'm Prana. What are we working on today?`);
+  if(voiceMode)setTimeout(()=>speak(`${g} I'm Prana. What are we working on today?`),600);
+}
+
+// ══════════════════════════════════════════════
+// PERSONAL COACH
+// ══════════════════════════════════════════════
+const COACH_Q_EN=['What is your primary goal — muscle gain, fat loss, strength, endurance, or general health?','How many days per week can you realistically train?','Gym, home equipment, or bodyweight only?','Any injuries or physical limitations?','Preferred training time — morning, afternoon, or evening?','Rate your current fitness level 1–10.','What has stopped you from reaching your goals before?','Are you currently tracking your diet or macros?'];
+const COACH_Q_HI=['आपका मुख्य goal क्या है — muscle gain, fat loss, strength, endurance, या general health?','आप हफ्ते में कितने दिन exercise कर सकते हैं?','Gym है, home equipment है, या सिर्फ bodyweight?','कोई injury या physical limitation है?','Training का preferred time — सुबह, दोपहर, या शाम?','अपना current fitness level 1–10 में rate करें।','पहले goals तक पहुंचने से क्या रोका?','क्या आप अभी diet या macros track कर रहे हैं?'];
+
+let coachObStep=0;
+
+function initCoach(){
+  coachObStep=0;
+  document.getElementById('checkinDateBadge').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',month:'short',day:'numeric'});
+  document.getElementById('planDateBadge').textContent=new Date().toLocaleDateString('en-IN',{month:'short',day:'numeric',year:'numeric'});
+  buildCoachOb();buildStreak();
+  if(profile.current_plan)showCoachPlan(profile.current_plan);
+}
+
+function buildCoachOb(){
+  const qs=lang==='hi'?COACH_Q_HI:COACH_Q_EN;
+  const done=coachObStep>=qs.length;
+  const progress=document.getElementById('coachObProgress');
+  progress.innerHTML=qs.map((_,i)=>`<div class="ob-prog-dot${i<coachObStep?' done':i===coachObStep?' active':''}"></div>`).join('');
+  document.getElementById('obStepBadge').textContent=done?'Complete':`Step ${coachObStep+1} of ${qs.length}`;
+
+  const area=document.getElementById('coachObArea');
+  if(done){
+    area.innerHTML=`<div style="color:var(--green);font-size:14px;margin-bottom:10px">✓ Assessment complete</div>`;
+    generatePlan();return;
+  }
+  area.innerHTML=`<div class="ob-q-coach">${qs[coachObStep]}</div>
+    <input class="ob-inp-coach" id="coachObAns" placeholder="${lang==='hi'?'आपका जवाब…':'Your answer…'}" autocomplete="off">
+    <div class="ob-nav-row">
+      ${coachObStep>0?'<button class="ob-btn s" onclick="buildCoachOb2(coachObStep-1)">Back</button>':''}
+      <button class="ob-btn p" onclick="nextCoachOb()">Continue →</button>
+    </div>`;
+  setTimeout(()=>document.getElementById('coachObAns')?.focus(),80);
+  document.getElementById('coachObAns').addEventListener('keydown',e=>{if(e.key==='Enter')nextCoachOb()});
+}
+
+function buildCoachOb2(step){coachObStep=step;buildCoachOb()}
+
+function nextCoachOb(){
+  const ans=document.getElementById('coachObAns')?.value.trim();
+  if(!ans){document.getElementById('coachObAns').style.borderColor='rgba(192,96,96,.5)';return}
+  const qs=lang==='hi'?COACH_Q_HI:COACH_Q_EN;
+  coachAnswers[`q${coachObStep+1}`]=ans;
+  coachAnswers[`q${coachObStep+1}_question`]=qs[coachObStep];
+  coachObStep++;buildCoachOb();
+}
+
+async function generatePlan(){
+  document.getElementById('coachPlan').style.display='block';
+  document.getElementById('coachCheckin').style.display='block';
+  document.getElementById('coachChat').style.display='block';
+  document.getElementById('planBox').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:10px;padding:4px 0">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+        <div style="width:20px;height:20px;border:2px solid var(--olive);border-top-color:var(--beige);border-radius:50%;animation:spin 1s linear infinite;flex-shrink:0"></div>
+        <span style="color:var(--beige2);font-size:13px">Building your personalized 7-day program…</span>
+      </div>
+      ${[...Array(5)].map(()=>'<div style="height:14px;background:linear-gradient(90deg,var(--black3) 25%,rgba(200,185,154,.08) 50%,var(--black3) 75%);background-size:200% 100%;border-radius:4px;animation:shimmer 1.5s infinite"></div>').join('')}
+      <div style="height:14px;background:linear-gradient(90deg,var(--black3) 25%,rgba(200,185,154,.08) 50%,var(--black3) 75%);background-size:200% 100%;border-radius:4px;animation:shimmer 1.5s infinite;width:60%"></div>
+    </div>`;
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/coach/generate-plan`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:userId||'anonymous',profile,coach_answers:coachAnswers,language:lang})});
+    const d=await r.json();
+    if(r.ok&&d.plan){showCoachPlan(d.plan);profile.current_plan=d.plan}
+    else document.getElementById('planBox').textContent='Failed to generate plan. Try again.';
+  }catch(e){document.getElementById('planBox').textContent='Connection issue.'}
+}
+
+function showCoachPlan(plan){
+  document.getElementById('coachPlan').style.display='block';
+  document.getElementById('coachCheckin').style.display='block';
+  document.getElementById('coachChat').style.display='block';
+  document.getElementById('planBox').innerHTML=fmt(plan);
+}
+
+async function submitCheckin(){
+  const energy=parseInt(document.getElementById('energySlider').value);
+  const soreness=parseInt(document.getElementById('sorenessSlider').value);
+  const completed=document.getElementById('completedTog').classList.contains('on');
+  const notes=document.getElementById('ciNotes').value;
+  const fb=document.getElementById('feedbackBox');
+  fb.classList.remove('on');fb.textContent='Getting coach feedback…';
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/coach/daily-log`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:userId||'anonymous',energy,soreness,completed,notes,language:lang})});
+    const d=await r.json();
+    fb.innerHTML=fmt(d.feedback||'');fb.classList.add('on');
+  }catch(e){fb.textContent='Connection issue.';fb.classList.add('on')}
+  const streak=JSON.parse(localStorage.getItem('pranaStreak')||'[]');
+  const today=new Date().toDateString();
+  if(!streak.includes(today))streak.push(today);
+  if(streak.length>7)streak.shift();
+  localStorage.setItem('pranaStreak',JSON.stringify(streak));
+  buildStreak();
+}
+
+function buildStreak(){
+  const streak=JSON.parse(localStorage.getItem('pranaStreak')||'[]');
+  const days=['M','T','W','T','F','S','S'];
+  const today=new Date().getDay();
+  const row=document.getElementById('streakRow');
+  if(!row)return;
+  row.innerHTML=days.map((d,i)=>{
+    const off=(i+1)-today,dt=new Date();dt.setDate(dt.getDate()+off);
+    const done=streak.includes(dt.toDateString()),isToday=off===0;
+    return `<div class="sday${done?' done':isToday?' today':''}">${d}</div>`;
+  }).join('');
+}
+
+async function sendCoachMsg(){
+  const inp=document.getElementById('coachCi'),txt=inp.value.trim();
+  if(!txt)return;inp.value='';
+  addMsg('user',esc(txt),null,'coachMsgs');showTyping('coachMsgs');
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/coach/chat`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:userId||'anonymous',session_id:`coach_${sessId}`,message:txt,coach_context:{profile,coach_answers:coachAnswers},language:lang})});
+    const d=await r.json();
+    rmTyping('coachMsgs');addMsg('ai',fmt(d.response||''),null,'coachMsgs');
+  }catch(e){rmTyping('coachMsgs');addMsg('ai','<span style="color:var(--txt3)">Server is waking up — try again in 30 seconds ☕</span>',null,'coachMsgs')}
+}
+
+// ══════════════════════════════════════════════
+// POSTURE / FORM CHECK
+// ══════════════════════════════════════════════
+function setPostureMode(m){
+  document.getElementById('pmPhoto').classList.toggle('active',m==='photo');
+  document.getElementById('pmCamera').classList.toggle('active',m==='camera');
+  document.getElementById('photoMode').style.display=m==='photo'?'block':'none';
+  document.getElementById('cameraMode').style.display=m==='camera'?'block':'none';
+  if(m!=='camera')stopCamera();
+}
+
+function handleFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    uploadedImgB64=ev.target.result;
+    document.getElementById('previewImg').src=uploadedImgB64;
+    document.getElementById('previewImg').style.display='block';
+    document.getElementById('uploadPlaceholder').style.display='none';
+    document.getElementById('analyzeBtn').disabled=false;
+  };reader.readAsDataURL(file);
+}
+
+async function analyzePhoto(){
+  if(!uploadedImgB64)return;
+  const btn=document.getElementById('analyzeBtn');
+  btn.disabled=true;btn.textContent='Analyzing…';
+  const hint=document.getElementById('exerciseHint').value.trim();
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/posture/analyze`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image_base64:uploadedImgB64,exercise_hint:hint,user_id:userId||'anonymous'})});
+    const d=await r.json();
+    if(r.ok){
+      document.getElementById('anlSection').style.display='block';
+      document.getElementById('anlResult').innerHTML=fmt(d.analysis);
+      document.getElementById('anlSection').scrollIntoView({behavior:'smooth'});
+    }else alert('Analysis failed: '+(d.detail||'Unknown error'));
+  }catch(e){alert('Connection issue: '+e.message)}
+  btn.disabled=false;btn.textContent='Analyze My Form';
+}
+
+// ── Live camera with MoveNet + angle alerts ────
+async function startCamera(){
+  try{
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480,facingMode:'user'},audio:false});
+    const video=document.getElementById('camFeed');
+    video.srcObject=cameraStream;await video.play();
+    document.getElementById('camStartBtn').disabled=true;
+    document.getElementById('camSnapBtn').disabled=false;
+    document.getElementById('camStopBtn').disabled=false;
+    document.getElementById('camDot').classList.add('live');
+    document.getElementById('camStatusTxt').textContent='Camera live';
+    await loadPoseDetector();startPoseDetection();
+  }catch(e){alert('Camera access denied. Please allow camera permissions in your browser.')}
+}
+
+async function loadPoseDetector(){
+  if(detector)return;
+  try{
+    document.getElementById('camStatusTxt').textContent='Loading AI pose model…';
+    detector=await poseDetection.createDetector(
+      poseDetection.SupportedModels.MoveNet,
+      {modelType:poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING}
+    );
+    document.getElementById('camStatusTxt').textContent='Pose detection active — 17 keypoints tracked';
+  }catch(e){document.getElementById('camStatusTxt').textContent='Camera live (pose model unavailable)';console.warn(e)}
+}
+
+// Joint angle calculation for accuracy
+function getAngle(a,b,c){
+  const ab={x:a.x-b.x,y:a.y-b.y},cb={x:c.x-b.x,y:c.y-b.y};
+  const dot=ab.x*cb.x+ab.y*cb.y;
+  const mag=Math.sqrt(ab.x**2+ab.y**2)*Math.sqrt(cb.x**2+cb.y**2);
+  if(mag===0)return 180;
+  return Math.round(Math.acos(Math.min(1,Math.max(-1,dot/mag)))*180/Math.PI);
+}
+
+function checkAngles(kps){
+  const conf=0.35;
+  const alerts=[];
+  // Knee angle (squat check) — keypoints 11,13,15 (hip,knee,ankle) left side
+  const lhip=kps[11],lknee=kps[13],lankle=kps[15];
+  const rhip=kps[12],rknee=kps[14],rankle=kps[16];
+  if(lknee?.score>conf&&lhip?.score>conf&&lankle?.score>conf){
+    const ang=getAngle(lhip,lknee,lankle);
+    if(ang<70)alerts.push(`Deep squat detected — ${ang}°`);
+    else if(ang>170)alerts.push(`Legs straight — bend more`);
+  }
+  // Elbow angle (curl/press check) — keypoints 5,7,9 (shoulder,elbow,wrist)
+  const lshoulder=kps[5],lelbow=kps[7],lwrist=kps[9];
+  if(lelbow?.score>conf&&lshoulder?.score>conf&&lwrist?.score>conf){
+    const ang=getAngle(lshoulder,lelbow,lwrist);
+    if(ang<40)alerts.push(`Full elbow flex — ${ang}°`);
+  }
+  // Hip hinge — keypoints 5,11,13 (shoulder,hip,knee)
+  const rshoulder=kps[6];
+  if(rshoulder?.score>conf&&rhip?.score>conf&&rknee?.score>conf){
+    const ang=getAngle(rshoulder,rhip,rknee);
+    if(ang<120)alerts.push(`Hip hinge — ${ang}°`);
+  }
+  return alerts;
+}
+
+function startPoseDetection(){
+  const video=document.getElementById('camFeed');
+  const canvas=document.getElementById('poseCanvas');
+  const ctx=canvas.getContext('2d');
+  const SKELETON=[[5,6],[5,7],[7,9],[6,8],[8,10],[5,11],[6,12],[11,12],[11,13],[13,15],[12,14],[14,16]];
+  async function detect(){
+    if(!cameraStream)return;
+    canvas.width=video.videoWidth||640;canvas.height=video.videoHeight||480;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(detector&&video.readyState>=2){
+      try{
+        const poses=await detector.estimatePoses(video);
+        if(poses.length>0){
+          const kps=poses[0].keypoints;
+          const C=0.35;
+          // Draw skeleton
+          ctx.strokeStyle='rgba(200,185,154,0.75)';ctx.lineWidth=2;
+          for(const[a,b]of SKELETON){
+            if(kps[a]?.score>C&&kps[b]?.score>C){ctx.beginPath();ctx.moveTo(kps[a].x,kps[a].y);ctx.lineTo(kps[b].x,kps[b].y);ctx.stroke()}
+          }
+          // Draw keypoints
+          for(const kp of kps){
+            if(kp.score>C){
+              ctx.beginPath();ctx.arc(kp.x,kp.y,5,0,2*Math.PI);
+              ctx.fillStyle='rgba(74,82,64,0.9)';ctx.fill();
+              ctx.strokeStyle='rgba(200,185,154,0.9)';ctx.lineWidth=1.5;ctx.stroke();
+            }
+          }
+          // Real-time angle alerts
+          const alerts=checkAngles(kps);
+          const alertEl=document.getElementById('angleAlert');
+          if(alerts.length>0){alertEl.textContent=alerts[0];alertEl.classList.add('on')}
+          else{alertEl.classList.remove('on')}
+        }
+      }catch(e){}
+    }
+    animFrame=requestAnimationFrame(detect);
+  }detect();
+}
+
+async function snapAndAnalyze(){
+  const video=document.getElementById('camFeed');
+  const canvas=document.createElement('canvas');
+  canvas.width=video.videoWidth;canvas.height=video.videoHeight;
+  canvas.getContext('2d').drawImage(video,0,0);
+  const dataUrl=canvas.toDataURL('image/jpeg',0.85);
+  const hint=document.getElementById('camExHint').value.trim();
+  const snapBtn=document.getElementById('camSnapBtn');
+  snapBtn.disabled=true;snapBtn.textContent='Analyzing…';
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/posture/analyze`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image_base64:dataUrl,exercise_hint:hint,user_id:userId||'anonymous'})});
+    const d=await r.json();
+    if(r.ok){
+      document.getElementById('anlSection').style.display='block';
+      document.getElementById('anlResult').innerHTML=fmt(d.analysis);
+      document.getElementById('anlSection').scrollIntoView({behavior:'smooth'});
+    }else alert('Analysis failed.');
+  }catch(e){alert('Connection issue: '+e.message)}
+  snapBtn.disabled=false;snapBtn.textContent='📸 Snap & Analyze';
+}
+
+function stopCamera(){
+  if(animFrame){cancelAnimationFrame(animFrame);animFrame=null}
+  if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}
+  const v=document.getElementById('camFeed');if(v)v.srcObject=null;
+  const c=document.getElementById('poseCanvas');if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);
+  const sb=document.getElementById('camStartBtn');if(sb)sb.disabled=false;
+  const snb=document.getElementById('camSnapBtn');if(snb)snb.disabled=true;
+  const stb=document.getElementById('camStopBtn');if(stb)stb.disabled=true;
+  const dot=document.getElementById('camDot');if(dot)dot.classList.remove('live');
+  const st=document.getElementById('camStatusTxt');if(st)st.textContent='Camera off';
+}
+
+// ══════════════════════════════════════════════
+// FOOD SCANNER
+// ══════════════════════════════════════════════
+function setFoodMode(m){
+  document.getElementById('foodTabPhoto').classList.toggle('active',m==='photo');
+  document.getElementById('foodTabBarcode').classList.toggle('active',m==='barcode');
+  document.getElementById('foodPhotoMode').style.display=m==='photo'?'block':'none';
+  document.getElementById('foodBarcodeMode').style.display=m==='barcode'?'block':'none';
+}
+
+function handleFoodFile(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    foodImgB64=ev.target.result;
+    document.getElementById('foodPreviewImg').src=foodImgB64;
+    document.getElementById('foodPreviewImg').style.display='block';
+    document.getElementById('foodUploadPlaceholder').style.display='none';
+    document.getElementById('foodAnalyzeBtn').disabled=false;
+  };reader.readAsDataURL(file);
+}
+
+async function analyzeFoodPhoto(){
+  if(!foodImgB64)return;
+  const btn=document.getElementById('foodAnalyzeBtn');
+  btn.disabled=true;btn.textContent='Scanning…';
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/food/scan-photo`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image_base64:foodImgB64,user_id:userId||'anonymous',language:lang})});
+    const d=await r.json();
+    if(r.ok)showFoodAiResult(d.analysis);
+    else alert('Food scan failed.');
+  }catch(e){alert('Connection issue: '+e.message)}
+  btn.disabled=false;btn.textContent='Scan Nutrition';
+}
+
+function showFoodAiResult(text){
+  // Parse AI response for macros
+  const calMatch=text.match(/[Cc]alories?[:\s~]+(\d+)/);
+  const protMatch=text.match(/[Pp]rotein[:\s~]+(\d+)/);
+  const carbMatch=text.match(/[Cc]arbs?[:\s~]+(\d+)/);
+  const fatMatch=text.match(/[Ff]at[:\s~]+(\d+)/);
+  const foodMatch=text.match(/[Ff]ood detected[:\s]+([^\n]+)/);
+
+  document.getElementById('foodResultSection').style.display='block';
+  document.getElementById('foodName').textContent=foodMatch?foodMatch[1]:'Food analysis';
+  document.getElementById('foodBrand').textContent='AI estimate';
+  document.getElementById('fCal').textContent=calMatch?calMatch[1]+'kcal':'~';
+  document.getElementById('fProt').textContent=protMatch?protMatch[1]+'g':'~';
+  document.getElementById('fCarb').textContent=carbMatch?carbMatch[1]+'g':'~';
+  document.getElementById('fFat').textContent=fatMatch?fatMatch[1]+'g':'~';
+  document.getElementById('foodAiAnalysis').innerHTML=fmt(text);
+  document.getElementById('foodResultBadge').textContent='AI estimate';
+  document.getElementById('foodResultSection').scrollIntoView({behavior:'smooth'});
+}
+
+async function lookupBarcode(){
+  const code=document.getElementById('barcodeInput').value.trim();
+  if(!code){alert('Please enter a barcode number.');return}
+  document.getElementById('barcodeInput').disabled=true;
+  try{
+    const base=BACKEND||location.origin;
+    const r=await fetch(`${base}/food/barcode/${code}`);
+    const d=await r.json();
+    if(r.ok)showBarcodeResult(d);
+    else alert(d.detail||'Product not found. Try another barcode.');
+  }catch(e){alert('Connection issue: '+e.message)}
+  document.getElementById('barcodeInput').disabled=false;
+}
+
+function showBarcodeResult(d){
+  document.getElementById('foodResultSection').style.display='block';
+  document.getElementById('foodName').textContent=d.name||'Unknown product';
+  document.getElementById('foodBrand').textContent=d.brand?d.brand+' · '+d.serving:d.serving||'';
+  document.getElementById('fCal').textContent=d.calories?d.calories+'kcal':'—';
+  document.getElementById('fProt').textContent=d.protein_g?d.protein_g+'g':'—';
+  document.getElementById('fCarb').textContent=d.carbs_g?d.carbs_g+'g':'—';
+  document.getElementById('fFat').textContent=d.fat_g?d.fat_g+'g':'—';
+  document.getElementById('foodAiAnalysis').innerHTML=`<span style="font-size:12px;color:var(--olive-l);font-family:'DM Mono',monospace">Source: Open Food Facts (verified label data)</span>`;
+  document.getElementById('foodResultBadge').textContent='per '+d.serving;
+  document.getElementById('foodResultSection').scrollIntoView({behavior:'smooth'});
+}
+
+function addFoodToLog(){
+  const cal=parseInt(document.getElementById('fCal').textContent)||0;
+  const name=document.getElementById('foodName').textContent;
+  const prot=document.getElementById('fProt').textContent;
+  const carb=document.getElementById('fCarb').textContent;
+  const fat=document.getElementById('fFat').textContent;
+  foodLog.push({name,cal,prot,carb,fat,time:new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})});
+  dailyCalories+=cal;
+  updateFoodLog();
+}
+
+function updateFoodLog(){
+  document.getElementById('dailyCalBadge').textContent=dailyCalories+' kcal';
+  const box=document.getElementById('foodLogItems');
+  if(foodLog.length===0){box.innerHTML='No items logged yet. Scan a food above.';return}
+  box.innerHTML=foodLog.map((f,i)=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border2);font-size:13px">
+      <div>
+        <div style="color:var(--txt2);font-weight:400">${f.name}</div>
+        <div style="color:var(--txt4);font-size:11px;font-family:'DM Mono',monospace">${f.time} · P:${f.prot} C:${f.carb} F:${f.fat}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--beige)">${f.cal} kcal</span>
+        <button onclick="removeFoodItem(${i})" style="background:none;border:none;color:var(--txt4);cursor:pointer;font-size:14px">×</button>
+      </div>
+    </div>`).join('');
+}
+
+function removeFoodItem(i){
+  dailyCalories-=foodLog[i].cal||0;
+  foodLog.splice(i,1);
+  updateFoodLog();
+}
+
+// ══════════════════════════════════════════════
+// WORKOUT TIMER
+// ══════════════════════════════════════════════
+function setTimer(s){timerSeconds=s;timerOriginal=s;if(!timerRunning)updateTimerDisplay()}
+function updateTimerDisplay(){
+  const m=Math.floor(timerSeconds/60),s=timerSeconds%60;
+  document.getElementById('timerDisplay').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function toggleTimer(){
+  if(timerRunning){
+    clearInterval(timerInterval);timerRunning=false;
+    document.getElementById('timerStartBtn').textContent='Resume';
+    document.getElementById('timerStartBtn').className='t-btn start';
+  }else{
+    if(timerSeconds<=0)timerSeconds=timerOriginal;
+    timerRunning=true;
+    document.getElementById('timerStartBtn').textContent='Pause';
+    document.getElementById('timerStartBtn').className='t-btn pause';
+    timerInterval=setInterval(()=>{
+      timerSeconds--;updateTimerDisplay();
+      if(timerSeconds<=0){
+        clearInterval(timerInterval);timerRunning=false;
+        document.getElementById('timerStartBtn').textContent='Start';
+        document.getElementById('timerStartBtn').className='t-btn start';
+        document.getElementById('timerLabel').textContent='TIME!';
+        // Speak the alert
+        const u=new SpeechSynthesisUtterance("Time's up. Start your next set.");
+        u.voice=bv();u.rate=0.9;synth.speak(u);
+        // Flash
+        document.getElementById('timerDisplay').style.color='var(--beige)';
+        setTimeout(()=>{document.getElementById('timerDisplay').style.color='var(--ivory)';document.getElementById('timerLabel').textContent='REST'},3000);
+      }
+    },1000);
+  }
+}
+function resetTimer(){
+  clearInterval(timerInterval);timerRunning=false;timerSeconds=timerOriginal;
+  updateTimerDisplay();
+  document.getElementById('timerStartBtn').textContent='Start';
+  document.getElementById('timerStartBtn').className='t-btn start';
+  document.getElementById('timerLabel').textContent='REST';
+}
+
+function addExRow(){
+  const list=document.getElementById('exerciseList');
+  const row=document.createElement('div');row.className='ex-row';
+  row.innerHTML=`<input class="ex-inp" placeholder="Exercise name"><input class="ex-num" type="number" placeholder="Sets" min="1"><input class="ex-num" type="number" placeholder="Reps" min="1"><input class="ex-num" type="number" placeholder="kg" min="0"><button class="ex-del" onclick="removeEx(this)">×</button>`;
+  list.appendChild(row);
+}
+function removeEx(btn){
+  const row=btn.closest('.ex-row');
+  if(document.querySelectorAll('.ex-row').length>1)row.remove();
+}
+
+async function logSession(){
+  const name=document.getElementById('sessionName').value.trim()||'Session';
+  const dur=parseInt(document.getElementById('sessionDuration').value)||0;
+  const rows=document.querySelectorAll('.ex-row');
+  const exercises=Array.from(rows).map(r=>{
+    const inputs=r.querySelectorAll('input');
+    return{name:inputs[0].value,sets:inputs[1].value,reps:inputs[2].value,weight_kg:inputs[3].value};
+  }).filter(e=>e.name);
+  if(!exercises.length){alert('Add at least one exercise.');return}
+  try{
+    const base=BACKEND||location.origin;
+    await fetch(`${base}/workout/log`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:userId||'anonymous',session_name:name,exercises,duration_minutes:dur,notes:''})});
+  }catch(e){}
+  // Save locally
+  const sessions=JSON.parse(localStorage.getItem('pranaSessions')||'[]');
+  sessions.unshift({name,exercises,duration_minutes:dur,date:new Date().toLocaleDateString('en-IN')});
+  localStorage.setItem('pranaSessions',JSON.stringify(sessions.slice(0,10)));
+  showRecentSessions();
+  // Reset form
+  document.getElementById('sessionName').value='';document.getElementById('sessionDuration').value='';
+  document.getElementById('exerciseList').innerHTML=`<div class="ex-row"><input class="ex-inp" placeholder="Exercise name"><input class="ex-num" type="number" placeholder="Sets" min="1"><input class="ex-num" type="number" placeholder="Reps" min="1"><input class="ex-num" type="number" placeholder="kg" min="0"><button class="ex-del" onclick="removeEx(this)">×</button></div>`;
+}
+
+function showRecentSessions(){
+  const sessions=JSON.parse(localStorage.getItem('pranaSessions')||'[]');
+  const box=document.getElementById('recentSessions');
+  if(!sessions.length){box.textContent='No sessions logged yet.';return}
+  box.innerHTML=sessions.slice(0,5).map(s=>`
+    <div style="padding:9px 0;border-bottom:1px solid var(--border2)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px">
+        <span style="font-size:13px;color:var(--txt2);font-weight:400">${s.name}</span>
+        <span style="font-size:11px;color:var(--txt4);font-family:'DM Mono',monospace">${s.date}${s.duration_minutes?' · '+s.duration_minutes+'min':''}</span>
+      </div>
+      <div style="font-size:11px;color:var(--txt3)">${s.exercises.slice(0,3).map(e=>`${e.name}${e.sets?` ${e.sets}×${e.reps}`:''}`).join(' · ')}${s.exercises.length>3?` +${s.exercises.length-3} more`:''}</div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════════════
+// PROGRESS CHARTS
+// ══════════════════════════════════════════════
+document.getElementById('logType').addEventListener('change',function(){
+  document.getElementById('logExercise').style.display=this.value==='pr'?'block':'none';
+});
+
+async function logProgress(){
+  const type=document.getElementById('logType').value;
+  const val=parseFloat(document.getElementById('logValue').value);
+  const exercise=document.getElementById('logExercise').value.trim();
+  const notes=document.getElementById('logNotes').value.trim();
+  if(isNaN(val)||val<=0){alert('Enter a valid value.');return}
+
+  const entry={log_type:type,value:val,unit:type==='weight'?'kg':type==='pr'?'kg':'cm',exercise,notes,date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short'}),timestamp:new Date().toISOString()};
+
+  // Save locally
+  const logs=JSON.parse(localStorage.getItem('pranaProgress')||'[]');
+  logs.push(entry);localStorage.setItem('pranaProgress',JSON.stringify(logs));
+  progressLogs=logs;
+
+  try{
+    const base=BACKEND||location.origin;
+    await fetch(`${base}/progress/log`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user_id:userId||'anonymous',...entry})});
+  }catch(e){}
+
+  document.getElementById('logValue').value='';
+  document.getElementById('logNotes').value='';
+  showChart(type);
+}
+
+function loadProgressLogs(){
+  progressLogs=JSON.parse(localStorage.getItem('pranaProgress')||'[]');
+  showRecentSessions();
+}
+
+function showChart(type){
+  document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('active'));
+  const btns=document.querySelectorAll('.ctab');
+  const typeMap=['weight','body_fat','waist','pr'];
+  const idx=typeMap.indexOf(type);if(idx>=0)btns[idx]?.classList.add('active');
+
+  const logs=progressLogs.filter(l=>l.log_type===type).slice(-20);
+  const noData=document.getElementById('noDataMsg');
+  const canvas=document.getElementById('progressChart');
+
+  if(!logs.length){noData.style.display='block';canvas.style.display='none';if(progressChart){progressChart.destroy();progressChart=null}return}
+  noData.style.display='none';canvas.style.display='block';
+
+  const labels=logs.map(l=>l.date);
+  const data=logs.map(l=>l.value);
+  const typeLabels={weight:'Weight (kg)',body_fat:'Body Fat (%)',waist:'Waist (cm)',pr:'PR (kg)'};
+
+  if(progressChart)progressChart.destroy();
+  progressChart=new Chart(canvas,{
+    type:'line',
+    data:{labels,datasets:[{label:typeLabels[type]||type,data,borderColor:'#c8b99a',backgroundColor:'rgba(200,185,154,0.08)',tension:0.35,pointBackgroundColor:'#4a5240',pointBorderColor:'#c8b99a',pointRadius:5,borderWidth:2,fill:true}]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(20,20,18,.9)',titleColor:'#f5f0e8',bodyColor:'#c8c4bc',borderColor:'rgba(200,185,154,.2)',borderWidth:1}},
+      scales:{
+        x:{grid:{color:'rgba(200,185,154,.07)'},ticks:{color:'#504e48',font:{size:11}}},
+        y:{grid:{color:'rgba(200,185,154,.07)'},ticks:{color:'#504e48',font:{size:11}}}
+      }
+    }
+  });
+}
+
+// ── Init ──────────────────────────────────────
+
+
+// ── SHARE PLAN ────────────────────────────────
+function sharePlan(btn){
+  const raw = decodeURIComponent(btn.dataset.text || '');
+  const appUrl = window.location.origin;
+  const shareText = `Check out my AI fitness plan from Prana 💪\n\n${raw.substring(0,280)}...\n\nGet your free plan at: ${appUrl}`;
+  showShareModal(shareText, appUrl);
+}
+
+function showShareModal(text, url){
+  const existing = document.getElementById('shareModal');
+  if(existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.className = 'share-modal';
+  modal.id = 'shareModal';
+  modal.innerHTML = `
+    <div class="share-card">
+      <div class="share-card-title">Share your plan</div>
+      <div class="share-card-sub">Let your friends know about Prana</div>
+
+      <div class="share-option" onclick="shareToWhatsApp('${encodeURIComponent(text)}')">
+        <div class="share-option-icon">💬</div>
+        <div>
+          <div class="share-option-label">Share on WhatsApp</div>
+          <div class="share-option-desc">Send to friends or your fitness group</div>
+        </div>
+      </div>
+
+      <div class="share-option" onclick="copyShareLink('${encodeURIComponent(url)}')">
+        <div class="share-option-icon">🔗</div>
+        <div>
+          <div class="share-option-label">Copy app link</div>
+          <div class="share-option-desc">${url}</div>
+        </div>
+      </div>
+
+      <div class="share-option" onclick="shareNative('${encodeURIComponent(text)}', '${encodeURIComponent(url)}')">
+        <div class="share-option-icon">📤</div>
+        <div>
+          <div class="share-option-label">More options</div>
+          <div class="share-option-desc">Instagram, Telegram, email and more</div>
+        </div>
+      </div>
+
+      <button class="share-cancel" onclick="document.getElementById('shareModal').remove()">Cancel</button>
+    </div>`;
+
+  modal.addEventListener('click', e => { if(e.target === modal) modal.remove(); });
+  document.body.appendChild(modal);
+}
+
+function shareToWhatsApp(encodedText){
+  const text = decodeURIComponent(encodedText);
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  document.getElementById('shareModal')?.remove();
+}
+
+function copyShareLink(encodedUrl){
+  const url = decodeURIComponent(encodedUrl);
+  navigator.clipboard.writeText(url).then(() => {
+    const modal = document.getElementById('shareModal');
+    if(modal){
+      const opts = modal.querySelectorAll('.share-option');
+      if(opts[1]){
+        opts[1].style.borderColor = 'var(--green)';
+        opts[1].querySelector('.share-option-label').textContent = '✓ Link copied!';
+        setTimeout(() => modal.remove(), 1200);
+      }
+    }
+  });
+}
+
+function shareNative(encodedText, encodedUrl){
+  const text = decodeURIComponent(encodedText);
+  const url = decodeURIComponent(encodedUrl);
+  if(navigator.share){
+    navigator.share({ title: 'My Prana Fitness Plan', text, url }).catch(()=>{});
+  } else {
+    copyShareLink(encodedUrl);
+  }
+  document.getElementById('shareModal')?.remove();
+}
+
+// ── REFERRAL NUDGE ────────────────────────────
+let referralShown = false;
+let msgCountForReferral = 0;
+
+function maybeShowReferral(){
+  if(referralShown) return;
+  msgCountForReferral++;
+  // Show after 3rd AI response
+  if(msgCountForReferral < 3) return;
+  referralShown = true;
+
+  const appUrl = window.location.origin;
+  const waText = encodeURIComponent(
+    `Bhai/Yaar, check out Prana — it's a free AI fitness coach that gives you personalized workout plans, diet plans, and even checks your exercise form! 💪\n\nTry it free: ${appUrl}`
+  );
+
+  const nudge = document.createElement('div');
+  nudge.className = 'referral-nudge';
+  nudge.id = 'referralNudge';
+  nudge.innerHTML = `
+    <div class="ref-icon">🌿</div>
+    <div class="ref-text">
+      <div class="ref-title">Know someone who wants to get fit?</div>
+      <div class="ref-sub">Share Prana — it's completely free for them too</div>
+      <div class="ref-btns">
+        <button class="ref-btn wa" onclick="window.open('https://wa.me/?text=${waText}','_blank');document.getElementById('referralNudge').remove()">
+          💬 Share on WhatsApp
+        </button>
+        <button class="ref-btn copy" onclick="navigator.clipboard.writeText('${appUrl}').then(()=>{this.textContent='✓ Copied!';setTimeout(()=>document.getElementById('referralNudge').remove(),1200)})">
+          🔗 Copy link
+        </button>
+      </div>
+    </div>
+    <button class="ref-close" onclick="document.getElementById('referralNudge').remove()">×</button>`;
+
+  const msgs = document.getElementById('msgs');
+  if(msgs){ msgs.appendChild(nudge); msgs.scrollTop = msgs.scrollHeight; }
+}
+
+// ── SPLASH ───────────────────────────────────
+(function(){
+  setTimeout(function(){
+    var sp = document.getElementById('splashScreen');
+    if(!sp) return;
+    sp.classList.add('sp-exit');
+    setTimeout(function(){ sp.style.display='none'; }, 950);
+  }, 3500);
+})();
+
+window.addEventListener('load',()=>{initR();synth.getVoices();setTimer(90)});
+window.addEventListener('beforeunload',()=>stopCamera());
+</script>
+</body>
+</html>

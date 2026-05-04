@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prana — Privacy Policy & Terms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0c0c0a;--black2:#141412;--olive:#4a5240;
+  --beige:#c8b99a;--beige2:#d8cdb8;--ivory:#f5f0e8;
+  --txt:#f5f0e8;--txt2:#c8c4bc;--txt3:#888070;
+  --border:rgba(200,185,154,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--black);color:var(--txt);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.8}
+
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;border-bottom:1px solid var(--border);
+  background:rgba(12,12,10,.97);position:sticky;top:0;z-index:10;
+}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-row svg{width:22px;height:26px}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--ivory)}
+.back-btn{
+  font-size:12px;color:var(--txt3);text-decoration:none;
+  border:1px solid var(--border);padding:5px 14px;border-radius:50px;
+  font-family:'Outfit',sans-serif;transition:all .15s;
+}
+.back-btn:hover{color:var(--beige);border-color:rgba(200,185,154,.3)}
+
+main{max-width:720px;margin:0 auto;padding:56px 24px 80px}
+
+.page-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:42px;font-weight:300;color:var(--ivory);
+  margin-bottom:8px;line-height:1.1;
+}
+.page-date{font-size:12px;color:var(--txt3);margin-bottom:48px;font-family:'Outfit',monospace;letter-spacing:.05em}
+
+.tab-row{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:40px}
+.tab{
+  padding:10px 20px;font-size:14px;font-weight:400;cursor:pointer;
+  border:none;background:none;color:var(--txt3);font-family:'Outfit',sans-serif;
+  border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;
+}
+.tab.active{color:var(--beige);border-bottom-color:var(--beige)}
+
+.doc{display:none}
+.doc.active{display:block}
+
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;color:var(--ivory);
+  margin:36px 0 12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+h2:first-child{margin-top:0}
+p{color:var(--txt2);font-size:14px;margin-bottom:14px}
+ul{color:var(--txt2);font-size:14px;margin:0 0 14px 20px}
+ul li{margin-bottom:6px}
+a{color:var(--beige);text-decoration:underline;text-underline-offset:3px}
+strong{color:var(--ivory);font-weight:500}
+
+.highlight-box{
+  background:rgba(74,82,64,.15);border:1px solid rgba(200,185,154,.12);
+  border-radius:10px;padding:16px 20px;margin:20px 0;
+  font-size:13px;color:var(--txt2);line-height:1.7;
+}
+
+footer{
+  text-align:center;padding:24px;
+  font-size:12px;color:var(--txt3);
+  border-top:1px solid var(--border);
+}
+
+@media(max-width:600px){
+  header{padding:14px 16px}
+  main{padding:32px 16px 60px}
+  .page-title{font-size:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-row">
+    <svg viewBox="0 0 26 32" fill="none">
+      <path d="M13 2C9 7 4 12 4 18C4 25 8 29 13 30C18 29 22 25 22 18C22 12 17 7 13 2Z" fill="#4a5240"/>
+      <path d="M13 2C16 7 19 12 18 18C17 22 15 26 12 26" stroke="#c8b99a" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.75"/>
+    </svg>
+    <span class="logo-name">Prana</span>
+  </div>
+  <a href="/" class="back-btn">← Back to app</a>
+</header>
+
+<main>
+  <h1 class="page-title">Legal</h1>
+  <p class="page-date">Last updated: May 2026</p>
+
+  <div class="tab-row">
+    <button class="tab active" onclick="showDoc('privacy')">Privacy Policy</button>
+    <button class="tab" onclick="showDoc('terms')">Terms of Service</button>
+  </div>
+
+  <!-- PRIVACY POLICY -->
+  <div class="doc active" id="doc-privacy">
+
+    <div class="highlight-box">
+      <strong>Short version:</strong> We collect only what's needed to run Prana. We never sell your data. You can delete your account anytime. Fitness advice from Prana AI is not a substitute for professional medical advice.
+    </div>
+
+    <h2>1. Information we collect</h2>
+    <p>When you create an account, we collect:</p>
+    <ul>
+      <li>Email address and password (encrypted via Supabase Auth)</li>
+      <li>Fitness profile data you provide: age, gender, weight, height, goals, activity level</li>
+      <li>Chat messages and AI responses stored for conversation history</li>
+      <li>Progress logs: weight entries, body measurements, strength PRs you log manually</li>
+      <li>Workout sessions you choose to save</li>
+    </ul>
+    <p>When you use Form Check features:</p>
+    <ul>
+      <li>Photos or video frames you submit for analysis are sent to our AI provider (Groq) and are not stored by us after analysis</li>
+      <li>We do not record or store live camera feeds</li>
+    </ul>
+
+    <h2>2. How we use your information</h2>
+    <ul>
+      <li>To personalise AI responses and fitness recommendations to your profile</li>
+      <li>To save your chat history so you can continue conversations across sessions</li>
+      <li>To display your progress charts and streak data</li>
+      <li>To generate your weekly coaching program</li>
+    </ul>
+    <p>We do <strong>not</strong> use your data for advertising, sell it to third parties, or share it with anyone except the AI providers needed to run the service.</p>
+
+    <h2>3. Third-party services</h2>
+    <p>Prana uses the following third-party services to operate:</p>
+    <ul>
+      <li><strong>Groq Inc.</strong> — processes your messages and images to generate AI responses. Subject to <a href="https://groq.com/privacy-policy/" target="_blank">Groq's Privacy Policy</a></li>
+      <li><strong>Supabase</strong> — stores your account data and chat history. Subject to <a href="https://supabase.com/privacy" target="_blank">Supabase's Privacy Policy</a></li>
+      <li><strong>Open Food Facts</strong> — provides nutritional data for barcode scans. No personal data is shared</li>
+    </ul>
+
+    <h2>4. Data storage and security</h2>
+    <p>Your data is stored on Supabase's servers with row-level security — each user can only access their own data. Passwords are hashed and never stored in plain text. We use HTTPS for all data transmission.</p>
+
+    <h2>5. Your rights</h2>
+    <ul>
+      <li>You can delete your account and all associated data at any time by contacting us</li>
+      <li>You can use Prana as a guest without creating an account — no data is stored server-side in guest mode</li>
+      <li>You can request a copy of your data by emailing us</li>
+    </ul>
+
+    <h2>6. Children</h2>
+    <p>Prana is not intended for users under 13 years of age. We do not knowingly collect personal information from children under 13.</p>
+
+    <h2>7. Medical disclaimer</h2>
+    <p><strong>Prana AI provides general fitness and wellness information only.</strong> It is not a medical device and does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional before starting any new exercise program, especially if you have a medical condition or injury.</p>
+
+    <h2>8. Contact</h2>
+    <p>For any privacy-related questions or data deletion requests, please contact us at: <a href="mailto:hello@prana.fit">hello@prana.fit</a></p>
+
+  </div>
+
+  <!-- TERMS OF SERVICE -->
+  <div class="doc" id="doc-terms">
+
+    <div class="highlight-box">
+      <strong>Short version:</strong> Use Prana responsibly. Don't misuse the AI. Fitness advice is general guidance, not medical advice. We can suspend accounts that violate these terms.
+    </div>
+
+    <h2>1. Acceptance of terms</h2>
+    <p>By accessing or using Prana, you agree to be bound by these Terms of Service. If you do not agree, please do not use the service.</p>
+
+    <h2>2. Description of service</h2>
+    <p>Prana is an AI-powered fitness coaching application that provides personalised workout programs, nutrition guidance, exercise form analysis, and health metric calculations. The service is provided "as is" and is intended for general wellness purposes only.</p>
+
+    <h2>3. User accounts</h2>
+    <ul>
+      <li>You must provide accurate information when creating an account</li>
+      <li>You are responsible for maintaining the security of your account credentials</li>
+      <li>You must be at least 13 years old to create an account</li>
+      <li>One person may not maintain multiple accounts</li>
+    </ul>
+
+    <h2>4. Acceptable use</h2>
+    <p>You agree not to:</p>
+    <ul>
+      <li>Attempt to reverse engineer, hack, or disrupt the service</li>
+      <li>Use the service to generate harmful, abusive, or illegal content</li>
+      <li>Share your account with others or resell access to the service</li>
+      <li>Upload images of other people without their consent to the Form Check feature</li>
+      <li>Use automated scripts or bots to access the service</li>
+    </ul>
+
+    <h2>5. Health and fitness disclaimer</h2>
+    <p><strong>Prana is not a medical service.</strong> All fitness plans, nutritional guidance, calorie estimates, and health calculations provided by Prana AI are for general informational purposes only. They are not intended to diagnose, treat, cure, or prevent any disease or health condition.</p>
+    <p>You should consult a qualified physician or healthcare professional before beginning any exercise or nutrition programme, particularly if you have or suspect you have a health condition.</p>
+
+    <h2>6. AI-generated content</h2>
+    <p>Prana uses large language models to generate responses. While we strive for accuracy, AI responses may occasionally contain errors or outdated information. You should verify important health and fitness information with qualified professionals.</p>
+
+    <h2>7. Intellectual property</h2>
+    <p>The Prana name, logo, and application design are proprietary. You may not copy, reproduce, or distribute any part of the Prana interface or brand without written permission.</p>
+
+    <h2>8. Limitation of liability</h2>
+    <p>To the maximum extent permitted by law, Prana and its creators shall not be liable for any indirect, incidental, or consequential damages arising from your use of the service, including but not limited to injury resulting from exercise programmes.</p>
+
+    <h2>9. Termination</h2>
+    <p>We reserve the right to suspend or terminate accounts that violate these terms. You may delete your account at any time.</p>
+
+    <h2>10. Changes to terms</h2>
+    <p>We may update these terms from time to time. Continued use of the service after changes are posted constitutes acceptance of the new terms.</p>
+
+    <h2>11. Governing law</h2>
+    <p>These terms are governed by the laws of India. Any disputes shall be subject to the jurisdiction of courts in Pune, Maharashtra.</p>
+
+    <h2>12. Contact</h2>
+    <p>For any questions about these terms: <a href="mailto:hello@prana.fit">hello@prana.fit</a></p>
+
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Prana AI · Train smarter, breathe power · <a href="/">Back to app</a>
+</footer>
+
+<script>
+function showDoc(name){
+  document.querySelectorAll('.doc').forEach(d=>d.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('doc-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
